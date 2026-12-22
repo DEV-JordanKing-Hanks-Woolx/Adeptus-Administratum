@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hanks Site Health</title><meta name="description" content="Read-only GEO, accessibility, performance and SEO monitoring for Hanks Belts.">
+<script>
+(function() {
+  // The intro is decorative, not a loading or audit progress measurement.
+  const key = 'adeptus-hanks-entry-seen-v1';
+  try {
+    const navigation = performance.getEntriesByType('navigation')[0];
+    const alreadySeen = sessionStorage.getItem(key) === '1';
+    sessionStorage.setItem(key, '1');
+    if (alreadySeen || navigation?.type === 'reload' || navigation?.type === 'back_forward') return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('entry-active');
+  } catch {
+    // If browser storage is unavailable, prioritize an immediately usable dashboard.
+  }
+})();
+</script>
+<style>
+:root{--bg:#f4f5f7;--paper:#fff;--ink:#18232e;--muted:#5d6b7a;--line:#dce2e8;--nav:#182735;--nav-light:#263b4d;--accent:#176b73;--accent2:#e7f4f2;--green:#14664e;--amber:#925300;--red:#a62b34;--blue:#235f9b;font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a,select,input{outline-offset:3px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #28859a}button{cursor:pointer}a{color:var(--accent)}button:disabled{cursor:wait;opacity:.65}a:hover{text-decoration:underline}.layout{display:grid;grid-template-columns:254px minmax(0,1fr);min-height:100vh}.side{position:sticky;top:0;height:100vh;background:var(--nav);color:#fff;display:flex;flex-direction:column;padding:24px 15px;gap:24px}.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.mark{width:40px;height:40px;border-radius:10px;background:#b5d4d2;color:var(--nav);display:grid;place-items:center;font-weight:900;font-size:21px;letter-spacing:-.05em}.brand strong{display:block;font-size:17px;letter-spacing:-.02em}.brand small{color:#aabcc9;font-size:12px}.store{margin:0 7px;padding:11px 12px;border:1px solid #3b4e5c;border-radius:9px;color:#e4ebee;font-size:14px}.store small{color:#aabcc9;display:block;font-size:12px}.nav{display:flex;flex-direction:column;gap:5px}.navlabel{font-size:12px;letter-spacing:.11em;color:#9eb0bf;text-transform:uppercase;padding:0 12px 5px;font-weight:700}.nav button{background:transparent;color:#d7e1e8;border:none;border-radius:7px;padding:10px 12px;text-align:left;font-size:14px;display:flex;align-items:center;gap:11px;width:100%}.nav button:hover,.nav button.active{background:var(--nav-light);color:#fff}.nav button.active{box-shadow:inset 3px 0 #79b9bb}.nav .symbol{width:20px;text-align:center;font-size:15px;font-weight:700;color:#9ec7c9}.sidebottom{margin-top:auto;border-top:1px solid #394b59;padding:15px 9px 0;color:#b9c7d2;font-size:12px}.main{min-width:0}.topbar{height:65px;border-bottom:1px solid var(--line);background:white;padding:0 30px;display:flex;align-items:center;justify-content:space-between;gap:15px;color:var(--muted);font-size:14px}.topbar b{color:var(--ink)}.topright{display:flex;align-items:center;gap:10px}.live-dot{width:8px;height:8px;border-radius:50%;background:#24875e;display:inline-block}.wrap{max-width:1510px;margin:auto;padding:30px 30px 55px}.heading{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;gap:18px}.heading h1{font-size:32px;letter-spacing:-.045em;line-height:1.16;margin:0 0 7px;font-weight:760}.heading p{margin:0;color:var(--muted);font-size:15px}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{border:1px solid #cbd4dc;padding:9px 13px;line-height:1.3;border-radius:7px;background:#fff;color:var(--ink);font-weight:650;font-size:14px;white-space:nowrap}.btn:hover{background:#f1f5f7}.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.btn.primary:hover{background:#11545b}.btn.subtle{border:none;color:var(--accent);background:transparent;padding:5px}.btn.danger{color:var(--red)}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px #18232e06}.intro{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 20px;margin-bottom:20px;border-left:4px solid var(--accent)}.intro strong{font-size:15px}.intro p{margin:3px 0 0;font-size:14px;color:var(--muted)}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.scorecard{padding:19px;min-height:179px;position:relative;text-align:left;color:inherit;width:100%;cursor:pointer}.scorecard:hover{border-color:#77a7aa;box-shadow:0 2px 7px #183b4020}.scoretop{display:flex;justify-content:space-between;gap:9px;align-items:center}.scoretop strong{font-size:15px}.cat-icon{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:16px;font-weight:700;background:#e7f1f2;color:#176b73}.score{font-size:41px;font-weight:760;line-height:1.15;letter-spacing:-.06em;margin:14px 0 4px;font-variant-numeric:tabular-nums}.score>small{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0}.scorefoot{color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:5px}.meter{height:6px;background:#e8ecef;border-radius:5px;overflow:hidden;margin:12px 0 9px}.meter>i{height:100%;display:block;background:#277d7b;border-radius:5px;transition:width .3s}.meter>i.yellow{background:#c08324}.meter>i.red{background:#ba4651}.overview-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:16px;margin-bottom:20px}.section-title{display:flex;align-items:flex-start;justify-content:space-between;padding:19px 20px 15px;gap:12px}.section-title h2{font-size:17px;letter-spacing:-.02em;margin:0}.section-title p{font-size:13px;color:var(--muted);margin:3px 0 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:0 20px 16px;gap:10px}.stat{border:1px solid var(--line);border-radius:8px;padding:11px}.stat span{font-size:12px;color:var(--muted);font-weight:600}.stat b{font-size:25px;display:block;letter-spacing:-.04em;margin-top:2px}.bars{padding:6px 20px 20px;display:grid;gap:15px}.bar-label{display:flex;justify-content:space-between;font-size:13px;gap:8px;margin-bottom:5px}.track{height:10px;background:#e8edf0;border-radius:4px;overflow:hidden;display:flex}.track i{display:block;height:100%}.track .p{background:#46a48c}.track .w{background:#dba64c}.track .f{background:#bb5459}.track .r{background:#9aa9b5}.legend{display:flex;gap:12px;flex-wrap:wrap;padding:0 20px 19px;color:var(--muted);font-size:12px}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.health-list{padding:0 20px 15px;display:grid;gap:0}.health-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.health-item:last-child{border-bottom:0}.health-item b{font-weight:650}.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:5px;font-weight:650;font-size:12px;white-space:nowrap}.pill.pass{color:var(--green);background:#e4f4ed}.pill.warn{color:var(--amber);background:#fff0d8}.pill.fail{color:var(--red);background:#fde8eb}.pill.review,.pill.unknown{color:#506272;background:#e9eef2}.pill.pending{color:#526474;background:#eef1f4}.pill.scan{color:var(--blue);background:#e7effa}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:690px;table-layout:auto}th{font-size:12px;color:var(--muted);text-align:left;text-transform:uppercase;letter-spacing:.035em;background:#f6f8fa;padding:12px 17px;font-weight:680;white-space:nowrap}td{padding:13px 17px;border-top:1px solid var(--line);font-size:14px;vertical-align:middle}td strong{font-size:14px}.url{max-width:350px;overflow-wrap:anywhere}.url small{display:block;color:var(--muted);font-size:12px;max-width:325px}.num{font-variant-numeric:tabular-nums}.table-action{display:flex;gap:8px;align-items:center}.empty{padding:26px 20px;color:var(--muted);font-size:14px}.empty strong{display:block;color:var(--ink);margin-bottom:5px}.link-btn{border:none;background:none;color:var(--accent);font-weight:650;font-size:14px;padding:3px;text-align:left}.link-btn:hover{text-decoration:underline}.filters{display:flex;gap:9px;flex-wrap:wrap;padding:0 20px 15px}.field,select{border:1px solid #cbd4dc;border-radius:7px;background:#fff;padding:9px 11px;font-size:14px;color:var(--ink);min-width:0}.field{flex:1;min-width:180px}.filters .field{flex:1}.small{font-size:13px;color:var(--muted)}.issues{padding:0 20px 20px;display:grid;gap:8px}.issue{border:1px solid var(--line);border-radius:8px;overflow:hidden}.issue summary{cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 14px;list-style:none}.issue summary::-webkit-details-marker{display:none}.issue summary:after{content:'+';font-size:20px;color:var(--muted);margin-left:auto}.issue[open] summary:after{content:'−'}.issue-title{flex:1;min-width:0}.issue-title b{font-size:14px;display:block}.issue-title span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.issue-body{border-top:1px solid var(--line);padding:12px 15px 15px;font-size:14px;background:#fafbfc;overflow-wrap:anywhere}.issue-body p{margin:5px 0 13px}.issue-body .small{font-weight:650}.section{margin-bottom:20px}.scope-form{padding:0 20px 16px;display:flex;gap:8px;flex-wrap:wrap}.notice{padding:12px 14px;border:1px solid #c6dcd9;background:#eef7f6;border-radius:8px;font-size:14px;color:#235451;margin:0 0 18px}.error{background:#fff0f0;border-color:#ecc0c0;color:var(--red)}.progress{height:6px;background:#dbe7e8;border-radius:10px;overflow:hidden;margin:8px 0 0}.progress i{display:block;background:var(--accent);height:100%;transition:width .3s}.method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.method{padding:20px}.method h3{margin:0 0 8px;font-size:17px}.method p,.method li{font-size:14px;color:var(--muted)}.method ul{padding-left:18px}.report-card{padding:19px}.report-card h3{font-size:17px;margin:0 0 12px}.chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.chip{background:#eef2f4;padding:5px 9px;border-radius:6px;color:#435769;font-size:13px}.history{padding:0 20px 20px}.chart{height:155px;display:flex;align-items:end;gap:15px;overflow:auto;border-bottom:1px solid var(--line);padding:12px 4px 0}.chartcol{display:flex;min-width:54px;flex:1;max-width:90px;justify-content:center;align-items:center;flex-direction:column;height:100%}.chartcol .block{width:65%;border-radius:5px 5px 0 0;background:#3b8587;min-height:4px}.chartcol b{font-size:13px;margin-bottom:4px}.chartcol span{color:var(--muted);font-size:11px;margin-top:4px;white-space:nowrap}.modal{max-width:660px;width:calc(100% - 28px);max-height:90vh;border:1px solid var(--line);border-radius:14px;padding:0;box-shadow:0 20px 80px #18232e40}.modal::backdrop{background:#15283699}.modalhead{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0;font-size:19px}.modalbody{padding:18px 20px}.discovery{max-height:45vh;overflow:auto;border:1px solid var(--line);border-radius:7px;margin:12px 0}.discovery label{padding:9px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}.discovery label:last-child{border:none}input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);flex-shrink:0}.mobile-menu{display:none}.statusline{margin-top:10px;color:var(--muted);font-size:13px}.footer{color:var(--muted);font-size:12px;margin-top:24px}.nowrap{white-space:nowrap}code{font-family:ui-monospace,monospace;font-size:.9em}
+@media(max-width:1180px){.layout{grid-template-columns:215px 1fr}.wrap{padding:24px 20px}.topbar{padding:0 20px}.grid4{gap:10px}.scorecard{padding:15px}.scoretop strong{font-size:14px}.scorefoot{flex-direction:column}.overview-grid{grid-template-columns:1fr 1fr}.stats{padding:0 12px 12px;gap:5px}.stat{padding:8px}}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{height:auto;position:static;padding:12px 16px;gap:12px}.brand{padding:0}.store,.navlabel,.sidebottom{display:none}.nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:2px}.nav button{width:auto;white-space:nowrap;padding:8px 10px}.topbar{height:52px}.grid4{grid-template-columns:repeat(2,1fr)}.scorefoot{flex-direction:row}.overview-grid{grid-template-columns:1fr}.heading{flex-wrap:wrap}.wrap{padding:20px 16px}.topbar{padding:0 16px}.heading h1{font-size:28px}.intro{align-items:flex-start}.method-grid{grid-template-columns:1fr}}
+@media(max-width:500px){.grid4{gap:9px}.scorecard{padding:13px;min-height:165px}.score{font-size:33px}.scorefoot{flex-direction:column}.scoretop{align-items:flex-start}.cat-icon{display:none}.topright{display:none}.intro{display:block}.intro .btn{margin-top:10px}.heading .actions{width:100%}.heading .actions .btn{flex:1}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:22px}.stat span{font-size:11px}}
+/* Adeptus Administratum — restrained phosphor terminal */
+:root{
+  color-scheme:dark;
+  --bg:#060905;--paper:#0c1209;--ink:#d6edc2;--muted:#a3b797;
+  --line:#4d722f;--nav:#050805;--nav-light:#15240e;
+  --accent:#b0ef74;--accent2:#1c3211;--green:#b0ef74;
+  --amber:#ffd082;--red:#ff9d9d;--blue:#a6d4ee;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  background:var(--bg);color:var(--ink);
+}
+body{background:var(--bg)}
+.main{background:
+  radial-gradient(ellipse at 52% 0%,#28391636,transparent 57%),
+  linear-gradient(#9de35c05 1px,transparent 1px),
+  linear-gradient(90deg,#9de35c05 1px,transparent 1px),
+  var(--bg);background-size:auto,32px 32px,32px 32px,auto}
+.side{background:linear-gradient(155deg,#0d170b 0%,#050805 53%);color:var(--ink);border-right:1px solid #5a803b;gap:24px}
+.brand strong{font-family:var(--mono);font-size:16px;color:var(--accent);letter-spacing:-.065em}
+.mark{width:40px;height:40px;flex-shrink:0;border-radius:3px;background:#17280f;color:#b7fa7e;border:1px solid #b0ef74;font:900 24px/1 var(--mono);box-shadow:inset 0 0 0 3px #0b1208,0 0 15px #b0ef7410}
+.brand small{letter-spacing:.045em}
+.brand small,.store small,.navlabel,.sidebottom{color:var(--muted)}
+.store{border-color:var(--line);border-radius:3px;color:var(--ink);background:#10190a;box-shadow:inset 3px 0 #789f44}
+.store b,.navlabel{font-family:var(--mono)}
+.navlabel{letter-spacing:.09em;color:#a0c17d}
+.nav button{color:#bfd6ab;border-radius:3px}
+.nav button:hover,.nav button.active{background:var(--nav-light);color:var(--accent)}
+.nav button.active{box-shadow:inset 3px 0 var(--accent);outline:1px solid #567b32;outline-offset:-1px}
+.nav .symbol{color:var(--accent)}
+.sidebottom{border-color:var(--line);font-family:var(--mono)}
+.topbar{background:#0a1007;border-color:#527736;color:var(--muted);box-shadow:0 3px 0 #24351a70;font-family:var(--mono)}
+.topbar b,.heading h1,.section-title h2,.modalhead h2,.method h3,.report-card h3{color:var(--accent)}
+.topbar b{font-weight:700}
+.live-dot{background:var(--accent)}
+.heading h1{font-family:var(--mono);font-size:30px;letter-spacing:-.07em;text-shadow:0 0 17px #b0ef741b}
+.heading p{color:var(--muted)}
+.btn,.field,select{background:#14200d;color:var(--ink);border-color:#719749;border-radius:3px}
+.btn{font-family:var(--mono);font-size:13px}
+.btn:hover{background:#233617;border-color:var(--accent)}
+.btn.primary{background:linear-gradient(180deg,#c2f58e,#9ddb63);border-color:#c2f58e;color:#10190a;font-weight:750;box-shadow:inset 0 -2px 0 #739f46}
+.btn.primary:hover{background:#d2ff9e;color:#10190a}
+.btn.subtle{background:transparent;color:var(--accent);border:0}
+.btn.danger{color:var(--red)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e1ffbf;outline-offset:3px}
+.card{position:relative;background:
+ linear-gradient(120deg,#171f0f85,#0c1209 58%),
+ var(--paper);border-color:var(--line);border-radius:3px;box-shadow:0 0 0 1px #9bdd5c09,inset 0 1px #c9ff6e0a}
+.card::before,.card::after{content:"";position:absolute;width:10px;height:10px;pointer-events:none;border-color:#8db74b;opacity:.85}
+.card::before{top:-1px;left:-1px;border-top:1px solid;border-left:1px solid;color:#8db74b}
+.card::after{bottom:-1px;right:-1px;border-bottom:1px solid;border-right:1px solid;color:#8db74b}
+.intro{background:linear-gradient(90deg,#1b2b10,#0e170a 65%);border-left-color:var(--accent);border-left-width:3px}
+.scorecard{background:
+ repeating-linear-gradient(0deg,transparent 0px,transparent 4px,#b0ef7405 5px,#b0ef7405 6px),
+ linear-gradient(140deg,#17260f,#0b1209 65%);border-top-color:#8db74b}
+.scorecard:hover{border-color:var(--accent);box-shadow:0 0 0 1px #b0ef7435}
+.scoretop strong{color:#d4eebd;font-family:var(--mono);letter-spacing:.025em;text-transform:uppercase;font-size:14px}
+.cat-icon{color:var(--accent);background:#1a2b11;border:1px solid #638e3a;border-radius:2px}
+.score{font-family:var(--mono);color:var(--accent);letter-spacing:-.065em;text-shadow:0 0 16px #a9eb6a36}
+.scorecard:has(.meter>i.yellow) .score{color:var(--amber);text-shadow:none}
+.scorecard:has(.meter>i.red) .score{color:var(--red);text-shadow:none}
+.score>small{color:var(--muted);letter-spacing:0}
+.section-title h2{font-family:var(--mono);letter-spacing:-.03em;font-size:17px}
+.stat{background:#0d1509;border-color:#496c31;border-radius:2px}
+.stat b{font-family:var(--mono);color:var(--accent)}
+.stat span,.bar-label b{font-family:var(--mono)}
+.meter,.track,.progress{height:7px;background:#29371e;border-radius:1px}
+.track{height:10px}
+.meter>i,.track .p,.progress i{background:#adeb72;border-radius:0}
+.meter>i.yellow,.track .w{background:#f2bb67}
+.meter>i.red,.track .f{background:#f77d89}
+.track .r{background:#829a7d}
+.legend span:nth-child(1) i{background:#adeb72!important}
+.legend span:nth-child(2) i{background:#f2bb67!important}
+.legend span:nth-child(3) i{background:#f77d89!important}
+.legend span:nth-child(4) i{background:#829a7d!important}
+.pill{border:1px solid transparent;border-radius:2px;font-family:var(--mono);font-weight:650;font-size:12px}
+.pill.pass{color:var(--green);background:#1b2d11;border-color:#668c3d}
+.pill.warn{color:var(--amber);background:#30230d;border-color:#926226}
+.pill.fail{color:var(--red);background:#32191d;border-color:#a54a58}
+.pill.review,.pill.unknown,.pill.pending{color:#c0d1bc;background:#202b1d;border-color:#586d50}
+.pill.scan{color:var(--blue);background:#132532;border-color:#446c83}
+th{background:#19260f;color:#bfd69f;font-family:var(--mono);letter-spacing:.035em}
+td{color:var(--ink)}
+tbody tr:hover{background:#1a2612}
+.url small,.num,.statusline,.chartcol span{font-family:var(--mono)}
+.field::placeholder{color:#9bb68a;opacity:1}
+.issue{background:#0e170a;border-color:var(--line);border-radius:2px}
+.issue summary:hover{background:#1e2e14}
+.issue-body{background:#121d0c}
+.notice{background:#1b2e10;color:#d7f9b4;border-color:#6d9640;border-radius:3px}
+.notice.error{background:#32191a;color:var(--red);border-color:#a54a58}
+.chip{background:#1b2b12;color:var(--ink);border:1px solid #64843f;border-radius:2px}
+.chartcol .block{flex-shrink:0;background:repeating-linear-gradient(0deg,#83c64e 0px,#83c64e 4px,#abea70 4px,#abea70 6px);border:1px solid #a3e565;border-radius:1px 1px 0 0}
+.chartcol b{color:var(--accent);font-family:var(--mono)}
+.modal{background:var(--paper);color:var(--ink);border-color:var(--accent);border-radius:3px;box-shadow:0 20px 80px #000c}
+.modal::backdrop{background:#000b}
+.discovery{border-radius:2px}
+.discovery label:hover{background:#1a2b11}
+input[type=file]{color:var(--ink)}
+input[type=file]::file-selector-button{background:#1b2a12;color:var(--accent);border:1px solid #719749;padding:7px 10px;border-radius:3px;margin-right:7px;cursor:pointer}
+::selection{background:#b0ef74;color:#0b1208}
+@media(max-width:900px){.side{border-right:0;border-bottom:1px solid var(--line)}.heading h1{font-size:27px}}
+@media(max-width:500px){.heading h1{font-size:25px}.scoretop strong{font-size:12px}.btn{font-size:12px}}
+/* First-visit startup: short, skippable, and separate from audit progress. */
+.entry-splash{display:none}
+.entry-active .entry-splash{display:grid;position:fixed;inset:0;z-index:1000;place-items:center;padding:20px;background:
+ radial-gradient(ellipse at center,#243b1444 0%,#060905 76%),
+ repeating-linear-gradient(0deg,#b0ef7407 0px,#b0ef7407 1px,transparent 1px,transparent 4px),#060905;color:var(--ink)}
+.entry-active .layout{visibility:hidden}
+.entry-console{position:relative;width:min(100%,540px);border:1px solid #80ad4d;background:linear-gradient(160deg,#17240f,#070b05 73%);padding:32px 34px 26px;box-shadow:0 0 38px #9ce66a14,inset 0 1px #b0ef7430;display:grid;gap:19px;animation:entry-appear 180ms ease-out both}
+.entry-console::before,.entry-console::after{content:"";position:absolute;width:20px;height:20px;pointer-events:none;color:var(--accent)}
+.entry-console::before{top:-2px;left:-2px;border-left:2px solid;border-top:2px solid}
+.entry-console::after{bottom:-2px;right:-2px;border-right:2px solid;border-bottom:2px solid}
+.entry-console-heading{display:flex;align-items:center;gap:14px}
+.entry-glyph{width:56px;height:56px;border:1px solid var(--accent);background:#1c3211;display:grid;place-items:center;font:900 31px/1 var(--mono);color:var(--accent);box-shadow:inset 0 0 0 4px #0b1208,0 0 18px #a9eb6a27;flex-shrink:0}
+.entry-project{font:700 13px/1.4 var(--mono);color:var(--muted);letter-spacing:.065em;text-transform:uppercase}
+.entry-title{font:760 clamp(21px,4.5vw,30px)/1.2 var(--mono);color:var(--accent);letter-spacing:-.05em;margin:3px 0 0}
+.entry-state{font:650 14px/1.4 var(--mono);color:var(--accent);margin:0;display:flex;align-items:center;gap:8px}
+.entry-state::before{content:"";width:7px;height:7px;background:var(--accent);box-shadow:0 0 8px #b0ef7440}
+.entry-progress{height:13px;border:1px solid #638740;background:#17230d;padding:2px}
+.entry-progress>i{display:block;width:100%;height:100%;transform-origin:left;background:repeating-linear-gradient(90deg,#a8e86e 0px,#a8e86e 11px,#4d762b 11px,#4d762b 13px);animation:entry-fill 1.32s cubic-bezier(.3,.56,.45,1) forwards}
+.entry-console-footer{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.entry-description{font-size:13px;color:var(--muted)}
+.entry-skip{font:650 13px/1.4 var(--mono);color:var(--accent);background:#14200d;border:1px solid #6f974a;padding:7px 12px;border-radius:3px;white-space:nowrap}
+.entry-skip:hover{background:#253c16}
+.entry-skip:focus-visible{outline:3px solid #e1ffbf;outline-offset:3px}
+@keyframes entry-appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes entry-fill{from{transform:scaleX(.035)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.entry-active .entry-splash{display:none}.entry-active .layout{visibility:visible}.entry-console,.entry-progress>i{animation:none}}
+@media(max-width:500px){.entry-console{padding:24px 20px;gap:16px}.entry-glyph{width:48px;height:48px;font-size:28px}.entry-console-footer{align-items:flex-start}}
+
+
+/* Cogitator interface: original H-cog insignia, readable telemetry and restrained motion. */
+.mark,.entry-glyph{position:relative;isolation:isolate;background:#0a1207;border:1px solid #749f46;box-shadow:inset 0 0 0 3px #0b1208,0 0 15px #b0ef7410}
+.mark{padding:0;cursor:pointer}
+.mark:hover{border-color:var(--accent);background:#1c2c12}
+.cog-h{position:relative;display:grid;place-items:center;width:76%;height:76%;color:#0a1007;background:var(--accent);font-family:var(--mono);line-height:1;clip-path:polygon(39% 0,61% 0,61% 12%,73% 17%,82% 8%,92% 18%,83% 27%,88% 39%,100% 39%,100% 61%,88% 61%,83% 73%,92% 82%,82% 92%,73% 83%,61% 88%,61% 100%,39% 100%,39% 88%,27% 83%,18% 92%,8% 82%,17% 73%,12% 61%,0 61%,0 39%,12% 39%,17% 27%,8% 18%,18% 8%,27% 17%,39% 12%)}
+.cog-h::before{content:"";position:absolute;inset:18%;border:1px solid #0a1007;border-radius:50%;opacity:.65}
+.cog-h b{z-index:1;font-size:.82em}
+.navtext{display:grid;gap:2px;line-height:1.3}
+.navtext small{font-size:11px;color:var(--muted);font-family:inherit}
+.nav .symbol{flex-shrink:0}
+.insignia-message:empty{display:none}
+.insignia-message{padding:10px 8px;margin:-12px 0;color:var(--accent);font-size:12px;line-height:1.5;border-left:2px solid #85ba50}
+.integrity-panel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;padding:18px 22px;margin-bottom:20px;border-left:3px solid var(--accent);background:linear-gradient(95deg,#1b2b10,#0e170a 60%)}
+.integrity-gauge{--gauge-color:var(--accent);--gauge-score:0%;position:relative;width:112px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--gauge-color) var(--gauge-score),#304224 0);border:1px solid #698744;box-shadow:0 0 18px #b0ef7410;flex-shrink:0}
+.integrity-gauge::before{content:"";position:absolute;inset:8px;background:#0b1208;border-radius:50%;border:1px solid #526e38}
+.integrity-number{z-index:1;text-align:center;font-family:var(--mono);color:var(--gauge-color);line-height:1.1}
+.integrity-number b{display:block;font-size:32px;font-weight:750;letter-spacing:-.06em}
+.integrity-number small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.integrity-copy h2{font-size:18px;margin:0 0 5px;color:var(--accent);font-family:var(--mono)}
+.integrity-copy .state-title{font:700 13px/1.4 var(--mono);display:block;margin:3px 0 6px;color:var(--state-color,var(--muted))}
+.integrity-copy p{margin:4px 0;font-size:13px;color:var(--muted)}
+.integrity-meta{font:12px/1.5 var(--mono);color:var(--muted);text-align:right;display:grid;justify-items:end;gap:10px}
+.scan-notice{display:flex;align-items:center;gap:14px}
+.scan-notice-content{min-width:0;flex:1;overflow-wrap:anywhere}
+.scan-radar{position:relative;width:46px;aspect-ratio:1;border:1px solid #83b64e;border-radius:50%;overflow:hidden;flex-shrink:0;background:repeating-radial-gradient(circle,#16300c 0 9px,#668b42 10px,#16300c 11px);box-shadow:0 0 12px #8edb4930}
+.scan-radar::before{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg,transparent 0deg,transparent 280deg,#b0ef7470 355deg,#cfffaa 360deg);animation:auspex-sweep 2.4s linear infinite}
+.scan-radar::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,transparent 49%,#7ea44d 50%,transparent 51%),linear-gradient(to bottom,transparent 49%,#7ea44d 50%,transparent 51%)}
+@keyframes auspex-sweep{to{transform:rotate(360deg)}}
+.entry-log{font:12px/1.5 var(--mono);color:var(--muted);margin:8px 0 3px;min-height:36px}
+.entry-log span{display:block}
+.entry-log span::before{content:"> ";color:var(--accent)}
+.entry-log span:last-child{visibility:hidden}
+.entry-log.ready span:last-child{visibility:visible}
+@media(max-width:900px){.integrity-panel{grid-template-columns:auto minmax(0,1fr);gap:16px}.integrity-meta{grid-column:2;text-align:left;justify-items:start}.insignia-message{margin:0}.navtext{gap:1px}}
+@media(max-width:500px){.integrity-panel{gap:12px;padding:14px}.integrity-gauge{width:86px}.integrity-number b{font-size:26px}.integrity-copy h2{font-size:15px}.integrity-copy .state-title{font-size:12px}.integrity-copy p,.integrity-meta{font-size:12px}.integrity-meta{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}.scan-radar{width:36px}}
+@media(prefers-reduced-motion:reduce){.scan-radar::before{animation:none}}
+
+
+.cog-h{width:86%;height:86%}
+.cog-h::before{inset:20%;background:#0a1007;border:0;opacity:1;box-shadow:inset 0 0 0 1px #060905}
+.cog-h b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;height:41%;font-size:0;line-height:0;background:linear-gradient(var(--accent),var(--accent)) left center/25% 100% no-repeat,linear-gradient(var(--accent),var(--accent)) right center/25% 100% no-repeat,linear-gradient(var(--accent),var(--accent)) center/100% 23% no-repeat}
+@media(min-width:901px){.side{overflow-y:auto;scrollbar-width:thin}.nav{flex-shrink:0}}
+
+
+/* Grouped Registered Assets: category-specific scan scope and selection. */
+.asset-manager .section-title{padding-bottom:12px}
+.asset-filters{display:flex;flex-wrap:wrap;gap:7px;padding:0 20px 17px}
+.asset-filter{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #526f39;border-radius:2px;background:#111c0c;color:var(--muted);font:650 12px/1.3 var(--mono);white-space:nowrap}
+.asset-filter:hover{background:#253718;color:var(--ink)}
+.asset-filter[aria-pressed=true]{color:var(--accent);background:#253718;border-color:var(--accent)}
+.asset-filter .group-count{font-size:11px;color:inherit;opacity:.86}
+.asset-group{margin-bottom:15px}
+.asset-group-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 14px;flex-wrap:wrap}
+.asset-group-head h2{margin:0;color:var(--accent);font:700 17px/1.4 var(--mono)}
+.asset-group-head p{margin:3px 0 0;font-size:13px;color:var(--muted)}
+.asset-group-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.asset-group-actions .btn{font-size:12px;padding:8px 10px}
+.asset-table .asset-select{width:47px;min-width:43px;text-align:center;padding:10px 8px}
+.asset-table input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;cursor:pointer;vertical-align:middle;margin:0}
+.asset-table input[type=checkbox]:disabled{cursor:default}
+.asset-table tr.asset-chosen{background:#1c2d12}
+.asset-table .url{min-width:175px;max-width:330px}
+.asset-table th,.asset-table td{padding-left:9px;padding-right:9px}
+.asset-table .asset-select{padding-left:8px;padding-right:8px}
+.asset-table .nowrap{white-space:normal;min-width:110px}
+.asset-table .table-action{gap:5px;flex-wrap:wrap;min-width:73px}
+.asset-table .link-btn{font-size:13px}
+.asset-table th{white-space:nowrap}
+.asset-zero{padding:25px 20px}
+@media(max-width:600px){.asset-filters{padding:0 14px 14px}.asset-group-head{padding:14px}.asset-group-actions .btn{font-size:11px}.asset-group-head h2{font-size:16px}}
+
+
+/* Single-URL Asset Diagnostics, with score deltas and evidence-focused recommendations. */
+.asset-table .table-action{min-width:102px;max-width:136px;flex-wrap:wrap;gap:3px 7px}
+.asset-table .diagnostics-link{color:var(--accent);font-weight:750;text-align:left;white-space:nowrap}
+.diag-meta{padding:16px 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.diag-page-link{overflow-wrap:anywhere;font-family:var(--mono);font-size:13px}
+.diag-name{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.diag-meta-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.diag-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}
+.diag-score-card{padding:15px 16px 13px;min-height:142px}
+.diag-score-card .scoretop{gap:4px}
+.diag-score-card .score{font-size:33px;margin-top:10px}
+.diag-score-card .score.score-amber{color:var(--amber);text-shadow:none}
+.diag-score-card .score.score-red{color:var(--red);text-shadow:none}
+.diag-score-card .scorefoot{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px}
+.diag-delta{margin-top:9px;font:650 12px/1.4 var(--mono);color:var(--muted)}
+.diag-delta.up{color:var(--accent)}
+.diag-delta.down{color:var(--red)}
+.diag-status-counts{display:flex;gap:7px;flex-wrap:wrap;padding:0 20px 15px}
+.diag-controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;padding:0 20px 15px}
+.diag-controls label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.diag-controls select{min-width:110px}
+.diag-finding .issue-title span{font-size:12px;color:var(--muted)}
+.diag-finding .issue-body p{overflow-wrap:anywhere}
+.diag-finding[open] .issue-body{border-top:1px solid var(--line)}
+.diag-finding[open] .issue-body .small{color:var(--accent);font-weight:700}
+.diag-history table{min-width:680px}
+.diag-history th,.diag-history td{padding-left:10px;padding-right:10px}
+.diag-history .pill{white-space:nowrap}
+.diag-history-note{padding:12px 20px 16px;margin:0}
+@media(max-width:900px){.diag-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.diag-grid{gap:8px}.diag-score-card{padding:12px;min-height:132px}.diag-score-card .score{font-size:28px}.diag-controls{padding:0 14px 14px}.diag-meta{padding:14px}.diag-status-counts{padding:0 14px 14px}.diag-history-note{padding:12px 14px}}
+
+</style></head>
+<body>
+<div id="entrySplash" class="entry-splash" aria-labelledby="entryTitle" role="dialog" aria-modal="true">
+  <div class="entry-console">
+    <div class="entry-console-heading"><div class="entry-glyph" aria-hidden="true"><span class="cog-h"><b>H</b></span></div><div><div class="entry-project">Adeptus Administratum</div><div class="entry-title" id="entryTitle">Welcome Archmagos</div></div></div>
+    <div><p class="entry-state" role="status">Initializing workspace</p><div class="entry-log" aria-hidden="true" id="entryLog"><span>INITIALIZING COGITATOR</span><span>DIAGNOSTIC PROTOCOLS READY</span></div><div class="entry-progress" aria-hidden="true"><i></i></div></div>
+    <div class="entry-console-footer"><span class="entry-description">Preparing the dashboard…</span><button type="button" class="entry-skip" id="entrySkip">Skip intro</button></div>
+  </div>
+</div>
+<div class="layout"><aside class="side"><div class="brand"><button type="button" class="mark" id="insignia" aria-label="Hanks project insignia" title="Hanks project insignia"><span class="cog-h" aria-hidden="true"><b>H</b></span></button><div><strong>Hanks Site Health</strong><small>Adeptus Administratum</small></div></div><div class="insignia-message" id="insigniaMessage" role="status"></div><div class="store"><small>Monitored storefront</small><b>www.hanksbelts.com</b></div><nav class="nav" aria-label="Dashboard sections"><div class="navlabel">Workspace</div><button data-view="Overview" class="active"><span class="symbol" aria-hidden="true">▦</span><span class="navtext">Cogitator Command<small>Overview</small></span></button><div class="navlabel" style="margin-top:14px">Audit areas</div><button data-view="GEO"><span class="symbol" aria-hidden="true">◎</span>GEO</button><button data-view="ADA"><span class="symbol" aria-hidden="true">◉</span>ADA / Accessibility</button><button data-view="Performance"><span class="symbol" aria-hidden="true">◈</span>Performance</button><button data-view="SEO"><span class="symbol" aria-hidden="true">⌕</span>SEO</button><div class="navlabel" style="margin-top:14px">Monitoring</div><button data-view="Pages"><span class="symbol" aria-hidden="true">▤</span><span class="navtext">Registered Assets<small>Monitored pages</small></span></button><button data-view="History"><span class="symbol" aria-hidden="true">◷</span><span class="navtext">Archive Records<small>Scan history</small></span></button><button data-view="Methodology"><span class="symbol" aria-hidden="true">ⓘ</span><span class="navtext">Diagnostic Protocols<small>Check methodology</small></span></button></nav><div class="sidebottom">Read-only monitoring<br>Local audit history</div></aside>
+<main class="main" id="main"><header class="topbar"><div><b>Hanks Belts</b> / <span id="crumb">Cogitator Command</span></div><div class="topright"><span class="live-dot"></span> Live scan target <span style="color:#688b42">|</span><a href="https://www.hanksbelts.com/" target="_blank" rel="noopener">Visit site</a></div></header><div class="wrap"><div id="app"></div><div class="footer">Hanks Site Health · Read-only source audit · Results and preferences saved in this browser.</div></div></main></div>
+<dialog class="modal" id="discoverDialog"><div class="modalhead"><h2>Discover sitemap URLs</h2><button class="btn" id="closeDiscover">Close</button></div><div class="modalbody"><p class="small" id="discoverMessage">Reading public Shopify sitemap…</p><label class="small" for="discoverSearch">Filter discovered URLs</label><input class="field" style="width:100%" id="discoverSearch" placeholder="products, collections, pages…"><div id="discoveryList" class="discovery"></div><div class="row"><button class="btn primary" id="addDiscovered">Add selected URLs</button><span id="selectedCount" class="small"></span></div></div></dialog>
+<script>
+'use strict';
+const CATS=['GEO','ADA','Performance','SEO'];
+const CATINFO={GEO:['Generative engine optimization','Schema, product discovery, brand signals','◎'],ADA:['Accessibility','Source-level accessibility signals','◉'],Performance:['Performance','HTML, resources & browser report','◈'],SEO:['Search engine optimization','Metadata, canonicals & indexability','⌕']};
+const DEFAULT=['/','/collections/mens-belts','/products/the-everyday-work-usa-made-solid-full-grain-leather-belt','/pages/contact-hanks-belts','/blogs/hanks-belts-journal'];
+const STORE='hanks-site-health-v1';
+let state={paths:DEFAULT,results:{},history:[],reports:[],triage:{},assetHistory:{}};try{const x=JSON.parse(localStorage.getItem(STORE));if(x&&Array.isArray(x.paths))state={...state,...x}}catch{}
+let view='Overview',running=false,progress={done:0,total:0,current:''},toast='',toastError=false,fil={search:'',status:'attention',page:'all'},discovered=[],selected=new Set();
+const app=document.getElementById('app'),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const label={pass:'Pass',warn:'Needs attention',fail:'Failed',review:'Manual review',unknown:'Unavailable',pending:'Not scanned',scan:'Scanning'};
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(state))}catch{toast='Browser storage is full. Export your results before closing.';toastError=true}};
+const ASSET_TYPES=['Home','Product','Collection','Page','Journal','Other'];
+const ASSET_LABELS={Home:'Homepage',Product:'Product pages',Collection:'Collections',Page:'Content pages',Journal:'Journal / blog',Other:'Other URLs'};
+const pathRoute=path=>String(path).split('?')[0].replace(/\/+$/,'')||'/';
+const pretty=path=>{const segment=pathRoute(path).split('/').filter(Boolean).at(-1);return segment?segment.split('-').map(s=>s.charAt(0).toUpperCase()+s.slice(1)).join(' '):'Homepage'};
+const type=path=>{const p=pathRoute(path);if(p==='/')return 'Home';if(/^\/products(?:\/|$)/.test(p)||/^\/collections\/[^/]+\/products(?:\/|$)/.test(p))return 'Product';if(/^\/collections(?:\/|$)/.test(p))return 'Collection';if(/^\/blogs(?:\/|$)/.test(p))return 'Journal';if(/^\/pages(?:\/|$)/.test(p))return 'Page';return 'Other'};
+const groupPaths=t=>state.paths.filter(p=>type(p)===t);
+let assetFilter='all';
+const assetSelection=new Set();
+function selectionFor(t){return groupPaths(t).filter(p=>assetSelection.has(p))}
+const fmt=iso=>iso?new Date(iso).toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}):'Not run';
+const short=iso=>new Date(iso).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const checks=(cat)=>state.paths.flatMap(path=>(state.results[path]?.checks||[]).filter(c=>!cat||c.category===cat).map(c=>({...c,path})));
+const stats=(list)=>{let p=0,w=0,f=0,r=0,u=0;for(const c of list){if(c.state==='pass')p++;else if(c.state==='warn')w++;else if(c.state==='fail')f++;else if(c.state==='review')r++;else u++}return {p,w,f,r,u,total:list.length,score:p+w+f?Math.round(100*p/(p+w+f)):null}};
+const pill=(s,custom)=>'<span class="pill '+esc(s)+'">'+esc(custom||label[s]||s)+'</span>';
+const latest=()=>state.history.at(-1);
+
+// A prior aggregate run cannot be reconstructed into per-URL scores. Capture only an
+// existing URL result as its baseline, then retain each subsequent actual scan response.
+const MAX_ASSET_HISTORY=30;
+if(!state.assetHistory||typeof state.assetHistory!=='object'||Array.isArray(state.assetHistory))state.assetHistory={};
+function assetSnapshots(path){return Array.isArray(state.assetHistory[path])?state.assetHistory[path]:[]}
+function recordAssetSnapshot(path,r){
+ if(!r||!r.checkedAt)return;
+ const list=Array.isArray(r.checks)?r.checks:[],z=stats(list);
+ const item={time:r.checkedAt,http:r.status??null,error:!!r.error,scores:Object.fromEntries(CATS.map(c=>[c,stats(list.filter(x=>x.category===c)).score])),flagged:z.f+z.w,failed:z.f,manual:z.r,unavailable:z.u,checks:z.total};
+ const past=assetSnapshots(path);
+ if(past.at(-1)?.time===item.time)return;
+ state.assetHistory[path]=[...past,item].slice(-MAX_ASSET_HISTORY);
+}
+function migrateAssetHistory(){
+ for(const path of state.paths){if(!assetSnapshots(path).length&&state.results[path])recordAssetSnapshot(path,state.results[path])}
+ // Keep tracking bounded to registered assets, just as the active watchlist is bounded.
+ for(const p of Object.keys(state.assetHistory))if(!state.paths.includes(p))delete state.assetHistory[p];
+}
+
+
+const VIEW_LABELS={Overview:'Cogitator Command',Pages:'Registered Assets',AssetDiagnostics:'Registered Assets / Asset Diagnostics',History:'Archive Records',Methodology:'Diagnostic Protocols'};
+
+document.getElementById('insignia').addEventListener('click',()=>{const m=document.getElementById('insigniaMessage');m.textContent=m.textContent?'':'Glory to the Omnissiah.'});
+function integrityPanel(){
+ const categoryScores=CATS.map(c=>stats(checks(c)).score).filter(n=>n!==null),s=stats(checks()),score=categoryScores.length?Math.round(categoryScores.reduce((sum,n)=>sum+n,0)/categoryScores.length):null;
+ const complete=state.paths.length>0&&state.paths.every(p=>{const r=state.results[p];return r&&!r.error&&CATS.every(c=>r.checks?.some(x=>x.category===c&&['pass','warn','fail'].includes(x.state)))});
+ const incomplete=!complete||categoryScores.length<4||s.u>0||s.r>0;
+ const stateTitle=running?'Auspex Scan in Progress':s.f?'Critical System Deviation':s.w?'Anomaly Detected':incomplete?'Integrity Checks Incomplete':'Machine Spirit Stable';
+ const color=running?'var(--blue)':s.f?'var(--red)':s.w?'var(--amber)':incomplete?'var(--muted)':'var(--accent)';
+ const detail=score===null?'Awaiting measured audit results.':(s.f+' failed · '+s.w+' flagged · '+s.r+' manual review · '+s.u+' unavailable')+(complete?'':' · Coverage incomplete');
+ return '<section class="card integrity-panel" aria-label="Machine Spirit Integrity"><div class="integrity-gauge" role="img" aria-label="'+(score===null?'No overall score':score+' out of 100; '+categoryScores.length+' of 4 categories measured')+'" style="--gauge-score:'+(score??0)+'%;--gauge-color:'+(score===null?'var(--muted)':score<60?'var(--red)':score<85?'var(--amber)':'var(--accent)')+'"><div class="integrity-number" aria-hidden="true"><b>'+(score??'—')+'</b><small>/ 100</small></div></div><div class="integrity-copy"><h2>Machine Spirit Integrity</h2><span class="state-title" style="--state-color:'+color+'">'+stateTitle+'</span><p>'+esc(detail)+'</p><p>Site health · Equal-weight mean of '+categoryScores.length+' / 4 measured categories'+(categoryScores.length<4?' (partial)':'')+'</p></div><div class="integrity-meta"><span>'+(latest()?'Last audit: '+esc(fmt(latest().time)):'No completed audit')+'</span><button class="btn" data-go="Methodology">Diagnostic Protocols</button></div></section>';
+}
+
+function heading(t,desc,buttons=''){return '<div class="heading"><div><h1>'+esc(t)+'</h1><p>'+esc(desc)+'</p></div><div class="actions">'+buttons+'</div></div>'}
+const runButton=()=>'<button class="btn primary" data-action="scan-all" '+(running||!state.paths.length?'disabled':'')+'>'+(running?'Auspex scan in progress…':view==='Pages'?'Scan all assets ('+state.paths.length+')':'Initiate Auspex Scan')+'</button>';
+const exportButton='<button class="btn" data-action="export">Extract Data-Slate (CSV)</button>';
+function alertBox(){return (toast?'<div role="status" class="notice '+(toastError?'error':'')+'">'+esc(toast)+'</div>':'')+(running?'<div role="status" class="notice scan-notice"><div class="scan-radar" aria-hidden="true"></div><div class="scan-notice-content"><b>Auspex Scan in Progress</b> · Scanning '+progress.done+' of '+progress.total+' pages · '+esc(progress.current)+'<div class="progress" role="progressbar" aria-label="Pages scanned" aria-valuemin="0" aria-valuemax="'+progress.total+'" aria-valuenow="'+progress.done+'"><i style="width:'+100*progress.done/progress.total+'%"></i></div></div></div>':'')}
+function statCards(){return '<div class="grid4">'+CATS.map(cat=>{const z=stats(checks(cat)),n=z.score;return '<button class="card scorecard" data-go="'+cat+'" aria-label="Open '+cat+' audit"><div class="scoretop"><strong>'+cat+'</strong><span class="cat-icon" aria-hidden="true">'+CATINFO[cat][2]+'</span></div><div class="score">'+(n===null?'—':n)+' <small>'+(n===null?'Not scanned':'/ 100')+'</small></div><div class="meter"><i class="'+(n!==null&&n<60?'red':n!==null&&n<85?'yellow':'')+'" style="width:'+(n||0)+'%"></i></div><div class="scorefoot"><span>'+ (n===null?esc(CATINFO[cat][1]):z.p+' passed · '+(z.w+z.f)+' flagged')+'</span>'+(z.r?'<span>'+z.r+' review</span>':'')+'</div></button>'}).join('')+'</div>'}
+function summary(){const all=stats(checks());const scanned=state.paths.filter(p=>state.results[p]).length;
+return '<div class="overview-grid"><section class="card"><div class="section-title"><div><h2>Audit breakdown</h2><p>Source-level checks by category</p></div></div><div class="stats"><div class="stat"><span>Pages checked</span><b>'+scanned+'<small style="font-size:14px;color:var(--muted)"> / '+state.paths.length+'</small></b></div><div class="stat"><span>Flagged checks</span><b style="color:'+(all.w+all.f?'var(--amber)':'inherit')+'">'+(scanned?all.w+all.f:'—')+'</b></div><div class="stat"><span>Manual review</span><b>'+ (scanned?all.r:'—')+'</b></div></div><div class="bars">'+CATS.map(c=>{const s=stats(checks(c));return '<div><div class="bar-label"><b>'+c+'</b><span>'+ (s.total?s.p+' passed / '+s.total+' checks':'Awaiting audit')+'</span></div><div class="track" aria-label="'+c+' audit results">'+[['p',s.p],['w',s.w],['f',s.f],['r',s.r+s.u]].map(([cl,v])=>'<i class="'+cl+'" style="width:'+(s.total?100*v/s.total:0)+'%"></i>').join('')+'</div></div>'}).join('')+'</div><div class="legend"><span><i style="background:#46a48c"></i>Pass</span><span><i style="background:#dba64c"></i>Attention</span><span><i style="background:#bb5459"></i>Fail</span><span><i style="background:#9aa9b5"></i>Review / unavailable</span></div></section><section class="card"><div class="section-title"><div><h2>Audit coverage</h2><p>Monitored storefront page types</p></div><button class="btn subtle" data-go="Pages">Manage</button></div><div class="health-list">'+ASSET_TYPES.filter(t=>state.paths.some(p=>type(p)===t)).map(t=>{const paths=state.paths.filter(p=>type(p)===t),done=paths.filter(p=>state.results[p]&&!state.results[p].error).length;return '<div class="health-item"><div><b>'+ASSET_LABELS[t]+'</b><div class="small">'+paths.length+' monitored</div></div>'+pill(done===paths.length?'pass':'pending',done+' / '+paths.length+' scanned')+'</div>'}).join('')+'</div></section></div>'}
+
+function assetTable(paths,manage=false,group=null){
+ const groupName=group?ASSET_LABELS[group]:'';
+ const disable=running?' disabled':'';
+ const allSelected=manage&&paths.length>0&&paths.every(p=>assetSelection.has(p));
+ return '<div class="tablewrap"><table class="asset-table" aria-label="'+esc(groupName||'Registered assets')+'"><thead><tr>'+(manage?'<th class="asset-select" scope="col"><input type="checkbox" data-select-group="'+group+'" aria-label="Select all '+esc(groupName)+'"'+(allSelected?' checked':'')+disable+'></th>':'')+'<th scope="col">Page / URL</th><th scope="col">HTTP</th>'+CATS.map(c=>'<th scope="col">'+c+'</th>').join('')+'<th scope="col">Last checked</th><th scope="col">Actions</th></tr></thead><tbody>'+paths.map(p=>{
+  const r=state.results[p],i=state.paths.indexOf(p),chosen=manage&&assetSelection.has(p),name=pretty(p);
+  return '<tr'+(chosen?' class="asset-chosen"':'')+'>'+(manage?'<td class="asset-select"><input type="checkbox" data-select-asset="'+i+'" aria-label="Select '+esc(name)+' ('+esc(p)+')"'+(chosen?' checked':'')+disable+'></td>':'')+'<td class="url"><strong>'+esc(name)+'</strong><small><a target="_blank" rel="noopener" href="https://www.hanksbelts.com'+esc(p)+'">'+esc(p)+'</a></small>'+(r?.error?'<small style="color:var(--red)">'+esc(r.error)+'</small>':'')+'</td><td>'+(r?(r.status?pill(r.status===200?'pass':r.status===403||r.status===429||r.status>=500?'unknown':'fail',String(r.status)):pill('unknown')):pill('pending'))+'</td>'+CATS.map(c=>{const z=stats((r?.checks||[]).filter(x=>x.category===c));return '<td class="num">'+(z.score===null?'—':pill(z.score>=85?'pass':z.score>=60?'warn':'fail',z.score+'/100'))+'</td>'}).join('')+'<td class="small nowrap">'+(r?esc(fmt(r.checkedAt)):'—')+'</td><td><div class="table-action"><button class="link-btn" data-scan="'+i+'" aria-label="Scan '+esc(name)+'"'+disable+'>Scan</button><button class="link-btn diagnostics-link" data-diagnostics="'+i+'" aria-label="View diagnostics — '+esc(name)+'">View diagnostics</button>'+(manage?'<button class="link-btn" style="color:var(--red)" data-remove="'+i+'" aria-label="Remove '+esc(name)+'"'+disable+'>Remove</button>':'')+'</div></td></tr>'
+ }).join('')+'</tbody></table></div>';
+}
+function pageTable(manage=false,limit=100){
+ if(manage)return registeredAssets();
+ return '<section class="card section"><div class="section-title"><div><h2>Registered Assets</h2><p>Live URL status and source audit scores</p></div><button class="btn subtle" data-go="Pages">Manage pages</button></div>'+(state.paths.length?assetTable(state.paths.slice(0,limit)):'<div class="empty">No URLs in your watchlist.</div>')+(state.paths.length>limit?'<div class="empty">'+(state.paths.length-limit)+' additional pages. Open Registered Assets to see them.</div>':'')+'</section>';
+}
+function registeredAssets(){
+ const disable=running?' disabled':'',full=state.paths.length>=30,addDisabled=running||full?' disabled':'';
+ const tabs=[['all','All assets',state.paths.length],...ASSET_TYPES.map(t=>[t,ASSET_LABELS[t],groupPaths(t).length])];
+ const groups=ASSET_TYPES.filter(t=>groupPaths(t).length&&(assetFilter==='all'||assetFilter===t));
+ return '<section class="card section asset-manager"><div class="section-title"><div><h2>Manage watchlist</h2><p>'+state.paths.length+' / 30 URLs registered · Add URLs or select from the sitemap.</p></div></div><form class="scope-form" id="addForm"><input class="field" name="path" aria-label="Add a Hanks storefront URL" placeholder="https://www.hanksbelts.com/products/…" required'+addDisabled+'><button class="btn primary" type="submit"'+addDisabled+'>Add URL</button><button type="button" class="btn" data-action="discover"'+addDisabled+'>Discover sitemap</button></form><div class="asset-filters" role="group" aria-label="Filter registered assets by page type">'+tabs.map(([v,name,count])=>'<button type="button" class="asset-filter" data-asset-filter="'+v+'" aria-pressed="'+(assetFilter===v)+'">'+esc(name)+' <span class="group-count">'+count+'</span></button>').join('')+'</div></section>'+(groups.length?groups.map(t=>{
+  const paths=groupPaths(t),n=selectionFor(t).length,done=paths.filter(p=>state.results[p]&&!state.results[p].error).length,name=ASSET_LABELS[t];
+  return '<section class="card asset-group" aria-labelledby="asset-heading-'+t+'"><div class="asset-group-head"><div><h2 id="asset-heading-'+t+'">'+esc(name)+'</h2><p>'+paths.length+' registered · '+done+' scanned</p></div><div class="asset-group-actions"><button class="btn" data-scan-group="'+t+'" aria-label="Scan category ('+paths.length+') — '+esc(name)+'"'+disable+'>Scan category ('+paths.length+')</button><button class="btn primary" data-scan-selected="'+t+'" aria-label="Scan selected ('+n+') — '+esc(name)+'"'+(running||n===0?' disabled':'')+'>Scan selected ('+n+')</button></div></div>'+assetTable(paths,true,t)+'</section>';
+ }).join(''):'<section class="card asset-zero"><div class="empty"><strong>No '+esc(assetFilter==='all'?'registered assets':ASSET_LABELS[assetFilter].toLowerCase())+' yet</strong> Add URLs above or import them from the sitemap.</div></section>');
+}
+function syncAssetSelection(){
+ // Update only the controls/row visual state, preserving keyboard focus.
+ document.querySelectorAll('[data-select-asset]').forEach(input=>{
+  const path=state.paths[Number(input.dataset.selectAsset)];input.checked=assetSelection.has(path);input.closest('tr').classList.toggle('asset-chosen',input.checked);
+ });
+ document.querySelectorAll('[data-select-group]').forEach(input=>{
+  const paths=groupPaths(input.dataset.selectGroup),n=paths.filter(p=>assetSelection.has(p)).length;input.checked=paths.length>0&&n===paths.length;input.indeterminate=n>0&&n<paths.length;
+ });
+ document.querySelectorAll('[data-scan-selected]').forEach(button=>{const n=selectionFor(button.dataset.scanSelected).length;button.textContent='Scan selected ('+n+')';button.setAttribute('aria-label','Scan selected ('+n+') — '+ASSET_LABELS[button.dataset.scanSelected]);button.disabled=running||!n});
+}
+
+
+let diagnosticPath=null,diagnosticCategory='all',diagnosticFilter='actionable';
+function openAssetDiagnostics(path){
+ if(!state.paths.includes(path))return;
+ diagnosticPath=path;diagnosticCategory='all';diagnosticFilter='actionable';view='AssetDiagnostics';toast='';render();
+ const h=app.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}window.scrollTo({top:0,behavior:'instant'});
+}
+function assetStatus(r){
+ if(!r)return pill('pending','Not scanned');
+ if(r.error)return pill('unknown','Scan unavailable');
+ const n=r.status;return n?pill(n===200?'pass':n===403||n===429||n>=500?'unknown':'fail','HTTP '+n):pill('unknown','Status unavailable');
+}
+function scoreDelta(path,cat,n){
+ const history=assetSnapshots(path),latest=history.at(-1),prior=history.at(-2);
+ if(n===null)return '<div class="diag-delta">No measured score</div>';
+ if(!latest||!prior||prior.scores?.[cat]==null)return '<div class="diag-delta">Baseline · no prior measured score</div>';
+ const d=n-prior.scores[cat];
+ return '<div class="diag-delta '+(d>0?'up':d<0?'down':'')+'">'+(d>0?'+'+d:d<0?String(d):'No change')+(d===0?'':' pts')+' vs prior scan</div>';
+}
+function diagnosticsScores(path,list){
+ return '<div class="diag-grid">'+CATS.map(c=>{
+  const z=stats(list.filter(x=>x.category===c)),n=z.score;
+  return '<section class="card diag-score-card" aria-label="'+c+' score"><div class="scoretop"><strong>'+c+'</strong><span class="cat-icon" aria-hidden="true">'+CATINFO[c][2]+'</span></div><div class="score '+(n!==null&&n<60?'score-red':n!==null&&n<85?'score-amber':'')+'">'+(n??'—')+' <small>/100</small></div><div class="meter"><i class="'+(n!==null&&n<60?'red':n!==null&&n<85?'yellow':'')+'" style="width:'+(n??0)+'%"></i></div><div class="scorefoot"><span>'+z.p+' passed · '+(z.f+z.w)+' flagged</span>'+(z.r?'<span>'+z.r+' review</span>':'')+(z.u?'<span>'+z.u+' unavailable</span>':'')+'</div>'+scoreDelta(path,c,n)+'</section>'
+ }).join('')+'</div>';
+}
+function diagnosticFinding(c,path){
+ const k=path+'|'+c.id,ack=!!state.triage[k],flagged=c.state==='fail'||c.state==='warn';
+ return '<details class="issue diag-finding"'+(flagged?' open':'')+'><summary>'+pill(c.state)+'<div class="issue-title"><b>'+esc(c.title)+'</b><span>'+esc(c.category)+'</span></div>'+(ack?pill('review','Acknowledged'):'')+'</summary><div class="issue-body"><div class="small">Observed evidence</div><p>'+esc(c.evidence||'No evidence recorded for this check.')+'</p><div class="small">'+(c.state==='pass'?'Maintenance guidance':c.state==='review'?'Manual verification':'Recommended next step')+'</div><p>'+esc(c.fix||'Review the check in the context of the page.')+'</p>'+(c.state!=='pass'?'<label class="row"><input type="checkbox" data-triage="'+esc(k)+'" '+(ack?'checked':'')+'> Acknowledge finding (does not change scan result)</label>':'')+'</div></details>';
+}
+function diagnosticsFindings(path,list,r){
+ const z=stats(list),severity={fail:0,warn:1,review:2,unknown:3,pass:4};
+ const opts=[['actionable','Improvements & manual review'],['attention','Failed or flagged only'],['fail','Failed checks'],['warn','Needs attention'],['review','Manual review'],['unknown','Unavailable'],['pass','Passed checks'],['all','All checks']];
+ const visible=list.filter(c=>(diagnosticCategory==='all'||c.category===diagnosticCategory)&&(diagnosticFilter==='all'||(diagnosticFilter==='actionable'?c.state!=='pass':diagnosticFilter==='attention'?['fail','warn'].includes(c.state):diagnosticFilter===c.state))).sort((a,b)=>(severity[a.state]??3)-(severity[b.state]??3)||CATS.indexOf(a.category)-CATS.indexOf(b.category));
+ const empty=!r?'Scan this asset to generate page-specific findings.':r.error?'The latest scan could not retrieve this page. Retry the scan before interpreting findings.':!list.length?'No check evidence was returned for the latest scan.':diagnosticFilter==='actionable'?'No flagged, manual or unavailable checks match this filter.':'No checks match these filters.';
+ return '<section class="card section"><div class="section-title"><div><h2>Recommended improvements</h2><p>Failed checks first, then warnings and checks requiring verification. Expand a finding to review its evidence and fix.</p></div></div><div class="diag-status-counts">'+pill('fail',z.f+' failed')+pill('warn',z.w+' flagged')+pill('review',z.r+' manual review')+pill('unknown',z.u+' unavailable')+pill('pass',z.p+' passed')+'</div><div class="diag-controls"><label>Audit area <select id="diagnosticCategory" aria-label="Diagnostic audit area">'+[['all','All four areas'],...CATS.map(c=>[c,c])].map(([v,name])=>'<option value="'+v+'" '+(diagnosticCategory===v?'selected':'')+'>'+esc(name)+'</option>').join('')+'</select></label><label>Show <select id="diagnosticFilter" aria-label="Diagnostic finding status">'+opts.map(([v,name])=>'<option value="'+v+'" '+(diagnosticFilter===v?'selected':'')+'>'+esc(name)+'</option>').join('')+'</select></label><span class="small">'+visible.length+' matching checks</span></div>'+(visible.length?'<div class="issues">'+visible.map(c=>diagnosticFinding(c,path)).join('')+'</div>':'<div class="empty">'+esc(empty)+'</div>')+'</section>';
+}
+function diagnosticsHistory(path){
+ const list=assetSnapshots(path);
+ return '<section class="card section diag-history"><div class="section-title"><div><h2>Asset scan history</h2><p>Compare this exact URL across scans, including category and watchlist runs.</p></div></div>'+(list.length?'<div class="tablewrap"><table aria-label="Scan history for '+esc(pretty(path))+'"><thead><tr><th scope="col">Checked at</th><th scope="col">HTTP</th>'+CATS.map(c=>'<th scope="col">'+c+'</th>').join('')+'<th scope="col">Flagged</th><th scope="col">Manual</th></tr></thead><tbody>'+list.slice().reverse().map((h,i)=>'<tr><td>'+esc(fmt(h.time))+(i===0?' <span class="small">· Latest</span>':'')+'</td><td>'+(h.error?pill('unknown','Unavailable'):h.http??'—')+'</td>'+CATS.map(c=>{const n=h.scores?.[c];return '<td>'+ (n==null?'—':pill(n>=85?'pass':n>=60?'warn':'fail',n+'/100'))+'</td>'}).join('')+'<td>'+(h.error?'—':h.flagged)+'</td><td>'+(h.error?'—':h.manual)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">No scan history for this asset. Run a scan to create a baseline.</div>')+'<p class="small diag-history-note">Up to '+MAX_ASSET_HISTORY+' snapshots saved locally per registered URL. The latest stored result is the baseline; earlier watchlist totals cannot be converted to historical page scores. Score changes may also reflect a change in measured checks.</p></section>';
+}
+function assetDiagnostics(){
+ const path=diagnosticPath;
+ if(!path||!state.paths.includes(path))return heading('Asset Diagnostics','This URL is not in the registered watchlist.','<button class="btn" data-go="Pages">Back to Registered Assets</button>')+alertBox();
+ const r=state.results[path],list=Array.isArray(r?.checks)?r.checks:[],i=state.paths.indexOf(path);
+ const actions='<button class="btn" data-go="Pages">← Registered Assets</button><button class="btn" data-action="export-asset"'+(!r?' disabled':'')+'>Export asset CSV</button><button class="btn primary" data-scan="'+i+'"'+(running?' disabled':'')+'>'+ (running?'Auspex scan in progress…':'Rescan this asset')+'</button>';
+ return heading('Asset Diagnostics',ASSET_LABELS[type(path)]+' · Page-specific audit and recommendations',actions)+alertBox()+'<section class="card diag-meta" aria-label="Asset identity"><div><div class="diag-name">'+esc(pretty(path))+'</div><a class="diag-page-link" href="https://www.hanksbelts.com'+esc(path)+'" target="_blank" rel="noopener">https://www.hanksbelts.com'+esc(path)+'</a></div><div class="diag-meta-right">'+assetStatus(r)+'<span>'+(r?'Checked '+esc(fmt(r.checkedAt)):'No completed scan')+'</span></div></section>'+(r?.error?'<div class="notice error"><b>Scan unavailable:</b> '+esc(r.error)+'</div>':'')+diagnosticsScores(path,list)+diagnosticsFindings(path,list,r)+diagnosticsHistory(path);
+}
+
+function listIssues(cat,limit=500,overview=false){let all=checks(cat);if(overview)all=all.filter(c=>c.state==='warn'||c.state==='fail');else{if(fil.status==='attention')all=all.filter(c=>['warn','fail'].includes(c.state));else if(fil.status!=='all')all=all.filter(c=>c.state===fil.status);if(fil.page!=='all')all=all.filter(c=>c.path===fil.page);if(fil.search)all=all.filter(c=>[c.path,c.title,c.evidence,c.fix].join(' ').toLowerCase().includes(fil.search.toLowerCase()))}
+const priority={fail:0,warn:1,review:2,unknown:3,pass:4};all.sort((a,b)=>priority[a.state]-priority[b.state]);
+return '<section class="card section"><div class="section-title"><div><h2>'+(overview?'Anomaly Detection':'Audit findings')+'</h2><p>'+(overview?'Flagged source-level checks requiring attention':all.length+' matching checks · expand any finding for evidence')+'</p></div>'+(overview&&all.length?'<span class="pill warn">'+all.length+' flagged</span>':'')+'</div>'+(!overview?'<div class="filters"><input class="field" id="search" aria-label="Search findings" placeholder="Search checks, evidence, URL…" value="'+esc(fil.search)+'"><select id="statusFilter" aria-label="Filter results">'+[['attention','Flagged'],['all','All checks'],['pass','Passed'],['warn','Needs attention'],['fail','Failed'],['review','Manual review'],['unknown','Unavailable']].map(([v,k])=>'<option value="'+v+'" '+(fil.status===v?'selected':'')+'>'+k+'</option>').join('')+'</select><select id="pageFilter" aria-label="Filter page"><option value="all">All pages</option>'+state.paths.map(p=>'<option value="'+esc(p)+'" '+(fil.page===p?'selected':'')+'>'+esc(pretty(p))+'</option>').join('')+'</select></div>':'')+
+(all.length?'<div class="issues">'+all.slice(0,limit).map(c=>{const k=c.path+'|'+c.id;return '<details class="issue"><summary>'+pill(c.state)+'<div class="issue-title"><b>'+esc(c.title)+' <span style="font-weight:500">· '+esc(c.category)+'</span></b><span>'+esc(c.path)+'</span></div>'+ (state.triage[k]?pill('review','Acknowledged'):'')+'</summary><div class="issue-body"><div class="small">Observed evidence</div><p>'+esc(c.evidence)+'</p><div class="small">Recommended next step</div><p>'+esc(c.fix)+'</p><label class="row"><input type="checkbox" data-triage="'+esc(k)+'" '+(state.triage[k]?'checked':'')+'> Acknowledge finding (does not change scan result)</label></div></details>'}).join('')+'</div>':'<div class="empty"><strong>'+(!checks(cat).length?'No audit results yet':'No matching findings')+'</strong>'+(!checks(cat).length?'Run a live audit to populate these checks.':'Use filters to inspect other checks or run another audit.')+'</div>')+'</section>'}
+function reportPanel(){return '<section class="card section"><div class="section-title"><div><h2>Browser performance reports</h2><p>Import real Lighthouse JSON results to track measured lab metrics.</p></div><a class="btn" target="_blank" rel="noopener" href="https://pagespeed.web.dev/">PageSpeed Insights</a></div><div style="padding:0 20px 20px"><input id="lighthouseFile" type="file" accept=".json,application/json" aria-label="Import Lighthouse report"><p class="small">Chrome DevTools → Lighthouse → export JSON; PageSpeed API JSON is also supported. A lab score is not field data.</p>'+ (state.reports.length?state.reports.slice().reverse().map(r=>'<div class="report-card card" style="margin-top:12px"><h3>'+esc(r.url)+'</h3><div class="chips"><span class="chip">Performance: '+esc(r.score??'—')+'/100</span><span class="chip">LCP: '+esc(r.lcp||'—')+'</span><span class="chip">CLS: '+esc(r.cls||'—')+'</span><span class="chip">TBT: '+esc(r.tbt||'—')+'</span><span class="chip">Accessibility: '+esc(r.accessibility??'—')+'/100</span><span class="chip">SEO: '+esc(r.seo??'—')+'/100</span></div><div class="small" style="margin-top:8px">'+esc(fmt(r.time))+' · '+esc(r.device)+'</div></div>').join(''):'<div class="empty" style="padding:12px 0">No browser reports imported.</div>')+'</div></section>'}
+function history(){return '<section class="card section"><div class="section-title"><div><h2>Archive Records</h2><p>Completed runs saved locally. Scores exclude manual and unavailable checks.</p></div>'+exportButton+'</div><div class="history">'+(state.history.length?'<div class="chart" aria-label="Overall audit score history">'+state.history.slice(-10).map(h=>'<div class="chartcol"><b>'+ (h.score??'—')+'</b><div class="block" style="height:'+ (h.score??0)+'px"></div><span>'+short(h.time)+'</span></div>').join('')+'</div>':'<div class="empty">No completed runs. Your first live audit will establish a baseline.</div>')+'</div>'+(state.history.length?'<div class="tablewrap"><table><thead><tr><th>Timestamp</th><th>Pages scanned</th><th>Scope</th><th>Score</th><th>Flagged</th><th>Unavailable</th></tr></thead><tbody>'+state.history.slice().reverse().map(h=>'<tr><td>'+esc(fmt(h.time))+'</td><td>'+h.scanned+' / '+h.total+'</td><td>'+esc(h.scope)+'</td><td>'+ (h.score??'—')+'</td><td>'+h.flagged+'</td><td>'+h.unavailable+'</td></tr>').join('')+'</tbody></table></div>':'')+'</section>'}
+function methodology(){return '<div class="notice"><b>Interpretation:</b> this tool evaluates HTML returned by the public storefront. It is not a substitute for Search Console, a rendered browser audit, a legal accessibility assessment, or real-user analytics.</div><div class="method-grid">'+CATS.map(c=>'<section class="card method"><h3>'+c+' — '+esc(CATINFO[c][0])+'</h3>'+({GEO:'<p>Tests typed JSON-LD, product entities, source-visible collection links, pagination and watched brand phrases.</p><p>Manual: validate schemas, check AI citations and comparison prompts, confirm collection coverage beyond the first page, inspect crawler rules.</p>',ADA:'<p>Tests document language, alt attributes, main landmarks, explicit label candidates, iframe naming, duplicate IDs and positive tabindex.</p><p>Manual: run axe, keyboard navigation, contrast, screen-reader behavior, dynamic app overlays and checkout flow. Automated signals do not certify WCAG or ADA compliance.</p>',Performance:'<p>Measures uncompressed HTML size and audit-server response timing; tests source loading attributes, script counts and video hints.</p><p>Import Lighthouse JSON for browser lab metrics. LCP, CLS and TBT are lab values; INP and real-user Core Web Vitals require field data.</p>',SEO:'<p>Tests URL status, title, meta description, canonical, noindex directives, H1 count, social preview signals and hardcoded HTTP Hanks links.</p><p>Manual: Search Console index coverage, soft 404s, full crawl, duplicates, keyword rankings and live social preview rendering.</p>'}[c])+'</section>').join('')+'<section class="card method"><h3>Scoring</h3><p>Score = passed checks ÷ (passed + flagged + failed) × 100. Each check has equal weight. Manual review and unavailable checks are excluded. A high score does not imply complete coverage.</p><p>Machine Spirit Integrity is the rounded mean of measured GEO, ADA, Performance and SEO category scores, each weighted equally. Unmeasured categories are excluded and shown as partial coverage. The archive retains the original per-check run scores, which may differ from this current watchlist gauge. Status reflects failed, flagged, incomplete and manual checks rather than a grade threshold alone.</p><p>Score color: ≥85 green, 60–84 amber, below 60 red. Source heuristics are not Lighthouse scores.</p></section><section class="card method"><h3>Data & scope</h3><p>Only explicitly monitored public Hanks URLs are requested. Sitemap discovery lists up to 500 paths from up to five sitemap files; it does not audit them until added. A run checks up to 30 watched pages sequentially.</p><p>Audit history and acknowledged findings are device-local. This deployed version requests the storefront only when you initiate an audit or sitemap discovery. No demo scores are generated. Asset Diagnostics stores up to 30 score snapshots per currently registered URL, beginning with its latest stored result if available. Removing a URL clears its per-URL history. No automatic scheduled scans, storefront changes, or analytics credentials are configured.</p></section></div>'}
+function render(){document.querySelectorAll('.nav button').forEach(b=>{const active=b.dataset.view===view||(view==='AssetDiagnostics'&&b.dataset.view==='Pages');b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});document.getElementById('crumb').textContent=VIEW_LABELS[view]||view;
+let body='';
+if(view==='Overview'){body=heading('Cogitator Command','Site health overview · GEO, ADA, Performance and SEO',exportButton+runButton())+alertBox()+integrityPanel()+statCards()+summary()+listIssues(null,6,true)+pageTable(false,6)}
+else if(CATS.includes(view)){const z=stats(checks(view));body=heading(view+' audit',CATINFO[view][0]+' · '+CATINFO[view][1],exportButton+runButton())+alertBox()+'<div class="card section"><div class="section-title"><div><h2>'+view+' source check summary</h2><p>Measured checks only; manual review excluded from score.</p></div><div class="score" style="margin:0">'+(z.score??'—')+' <small>/100</small></div></div><div class="stats"><div class="stat"><span>Passed</span><b>'+z.p+'</b></div><div class="stat"><span>Flagged</span><b style="color:var(--amber)">'+(z.w+z.f)+'</b></div><div class="stat"><span>Manual review</span><b>'+z.r+'</b></div></div></div>'+listIssues(view)+ (view==='Performance'?reportPanel():'')}
+else if(view==='Pages'){body=heading('Registered Assets','Monitored pages · Organize URLs by page type and scan categories or selected assets.',runButton())+alertBox()+pageTable(true)}
+else if(view==='AssetDiagnostics'){body=assetDiagnostics()}
+else if(view==='History'){body=heading('Archive Records','Scan history · Compare audit runs over time.',runButton())+alertBox()+history()}
+else body=heading('Diagnostic Protocols','Check methodology · What is measured and what needs separate verification.')+methodology();
+app.innerHTML=body;if(view==='Pages')syncAssetSelection();
+const form=document.getElementById('addForm');if(form)form.addEventListener('submit',e=>{e.preventDefault();try{if(running)return;const p=normalize(new FormData(form).get('path'));if(state.paths.includes(p)){notify('This URL is already registered.',true);return}if(state.paths.length>=30){notify('Watchlist limit reached (30 URLs).',true);return}addPaths([p]);assetFilter=type(p);notify('URL added to '+ASSET_LABELS[type(p)]+'.')}catch(e){notify(e.message,true)}});
+const search=document.getElementById('search');if(search)search.addEventListener('input',e=>{const pos=e.target.selectionStart;fil.search=e.target.value;render();const next=document.getElementById('search');next.focus();next.setSelectionRange(pos,pos)});
+const sf=document.getElementById('statusFilter');if(sf)sf.onchange=e=>{fil.status=e.target.value;render()};const pf=document.getElementById('pageFilter');if(pf)pf.onchange=e=>{fil.page=e.target.value;render()};
+const lf=document.getElementById('lighthouseFile');if(lf)lf.onchange=importReport;
+for(const [id,set] of [['diagnosticCategory',v=>diagnosticCategory=v],['diagnosticFilter',v=>diagnosticFilter=v]]){const select=document.getElementById(id);if(select)select.onchange=e=>{set(e.target.value);render();document.getElementById(id)?.focus()}}
+
+}
+function go(v){view=v;fil={search:'',status:CATS.includes(v)?'all':'attention',page:'all'};toast='';render();window.scrollTo({top:0,behavior:'smooth'})}
+function notify(msg,error=false){toast=msg;toastError=error;render()}
+function normalize(s){const u=new URL(String(s).trim(),'https://www.hanksbelts.com');if(u.protocol!=='https:'||!['www.hanksbelts.com','hanksbelts.com'].includes(u.hostname)||u.port||u.username||u.password||/^\/(admin|account|checkout|checkouts)(\/|$)/i.test(u.pathname)||/^\/cart\/(add|update|clear|change)/i.test(u.pathname))throw Error('Enter a public Hanks storefront URL.');return u.pathname+u.search}
+function addPaths(paths){for(const p of paths){if(!state.paths.includes(p)&&state.paths.length<30){state.paths.push(p);if(state.results[p]&&!assetSnapshots(p).length)recordAssetSnapshot(p,state.results[p])}}save()}
+async function scan(paths,scopeLabel){paths=[...new Set(paths)].filter(p=>state.paths.includes(p));if(running||!paths.length)return;if(paths.length>30){notify('Limit each run to 30 URLs.',true);return}running=true;toast='';progress={done:0,total:paths.length,current:paths[0]};render();
+for(const p of paths){if(!assetSnapshots(p).length&&state.results[p])recordAssetSnapshot(p,state.results[p]);progress.current=p;render();try{const res=await fetch('/api/scan?path='+encodeURIComponent(p),{cache:'no-store'});const data=await res.json();state.results[p]=res.ok?data:{error:data.error||'Scan request failed',checkedAt:new Date().toISOString(),checks:[]}}catch(e){state.results[p]={error:'Unable to reach audit endpoint: '+e.message,checkedAt:new Date().toISOString(),checks:[]}}recordAssetSnapshot(p,state.results[p]);progress.done++;save();render()}
+const current=paths.flatMap(p=>state.results[p]?.checks||[]),s=stats(current),bad=paths.filter(p=>state.results[p]?.error).length;state.history.push({time:new Date().toISOString(),scanned:paths.length-bad,total:paths.length,scope:scopeLabel||(paths.length===1?paths[0]:'Watchlist'),score:s.score,flagged:s.w+s.f,unavailable:bad});state.history=state.history.slice(-50);save();running=false;notify('Audit complete · '+(paths.length-bad)+' of '+paths.length+' successful HTML scans · '+(s.w+s.f)+' flagged checks'+(bad?' · '+bad+' unavailable; see page status.':'')+'.',bad===paths.length)}
+function csv(asset=null){const lines=[['URL','Category','Check','Status','Evidence','Recommendation','Checked at','Acknowledged']];for(const c of checks().filter(c=>asset===null||c.path===asset))lines.push([c.path,c.category,c.title,c.state,c.evidence,c.fix,state.results[c.path]?.checkedAt,state.triage[c.path+'|'+c.id]?'Yes':'No']);for(const p of state.paths.filter(p=>asset===null||p===asset))if(state.results[p]?.error)lines.push([p,'Scan','Fetch','Unavailable',state.results[p].error,'Retry or inspect manually',state.results[p].checkedAt,'No']);if(lines.length===1){notify('Run an audit before exporting.',true);return}const safe=v=>'"'+String(v??'').replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';const blob=new Blob([lines.map(l=>l.map(safe).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Hanks_Site_Health_'+(asset!==null?'Asset_'+(pretty(asset).replace(/[^A-Za-z0-9]+/g,'_').slice(0,48)||'Homepage')+'_':'')+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const dlg=document.getElementById('discoverDialog'),ds=document.getElementById('discoverSearch'),dlist=document.getElementById('discoveryList'),dmsg=document.getElementById('discoverMessage');
+function renderDiscovery(){const filter=ds.value.toLowerCase();const shown=discovered.filter(p=>!state.paths.includes(p)&&p.toLowerCase().includes(filter));dlist.innerHTML=shown.length?shown.map(p=>'<label><input type="checkbox" data-discovered="'+esc(p)+'" '+(selected.has(p)?'checked':'')+'>'+esc(p)+'</label>').join(''):'<div class="empty">No matching URLs.</div>';document.getElementById('selectedCount').textContent=selected.size+' selected · '+(30-state.paths.length)+' slots available'}
+async function openDiscovery(){selected=new Set();discovered=[];ds.value='';dmsg.textContent='Reading public Shopify sitemap…';renderDiscovery();dlg.showModal();try{const r=await fetch('/api/discover'),d=await r.json();if(!r.ok)throw Error(d.error||'Sitemap request failed.');discovered=d.paths;dmsg.textContent=d.paths.length+' paths found in sitemap'+(d.failed?' · '+d.failed+' sitemap files unavailable':'')+'. Select URLs to monitor.';renderDiscovery()}catch(e){dmsg.textContent=e.message+' Add storefront URLs manually.'}}
+ds.oninput=renderDiscovery;dlist.onchange=e=>{const p=e.target.dataset.discovered;if(!p)return;if(e.target.checked){if(selected.size>=30-state.paths.length){e.target.checked=false;dmsg.textContent='Watchlist limit reached (30 URLs).';return}selected.add(p)}else selected.delete(p);document.getElementById('selectedCount').textContent=selected.size+' selected'};
+document.getElementById('closeDiscover').onclick=()=>dlg.close();document.getElementById('addDiscovered').onclick=()=>{const n=selected.size;addPaths([...selected]);assetFilter='all';dlg.close();notify(n+' sitemap URLs added.')};
+async function importReport(e){const file=e.target.files[0];if(!file)return;try{const raw=JSON.parse(await file.text());const l=raw.lighthouseResult||raw;if(!l.audits||!l.categories)throw Error('This is not a Lighthouse JSON report.');const url=l.finalDisplayedUrl||l.finalUrl||l.requestedUrl;normalize(url);const a=l.audits,score=k=>l.categories[k]?.score==null?null:Math.round(l.categories[k].score*100);state.reports.push({url,time:l.fetchTime||new Date().toISOString(),device:l.configSettings?.formFactor||'Unspecified device',score:score('performance'),seo:score('seo'),accessibility:score('accessibility'),lcp:a['largest-contentful-paint']?.displayValue,cls:a['cumulative-layout-shift']?.displayValue,tbt:a['total-blocking-time']?.displayValue});state.reports=state.reports.slice(-30);save();notify('Lighthouse report imported successfully.')}catch(e){notify('Import failed: '+e.message,true)}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.view)go(b.dataset.view);else if(b.dataset.go)go(b.dataset.go);else if(b.dataset.assetFilter!==undefined){assetFilter=b.dataset.assetFilter;render();document.querySelector('[data-asset-filter="'+assetFilter+'"]')?.focus()}else if(b.dataset.scanGroup){const t=b.dataset.scanGroup;scan(groupPaths(t),ASSET_LABELS[t]+' · Category')}else if(b.dataset.scanSelected){const t=b.dataset.scanSelected;scan(selectionFor(t),ASSET_LABELS[t]+' · Selected')}else if(b.dataset.action==='scan-all')scan([...state.paths],'Watchlist');else if(b.dataset.action==='export-asset')csv(diagnosticPath);else if(b.dataset.action==='export')csv();else if(b.dataset.action==='discover')openDiscovery();else if(b.dataset.diagnostics!==undefined)openAssetDiagnostics(state.paths[Number(b.dataset.diagnostics)]);else if(b.dataset.scan!==undefined)scan([state.paths[Number(b.dataset.scan)]]);else if(b.dataset.remove!==undefined){const p=state.paths[Number(b.dataset.remove)];if(running)return;state.paths=state.paths.filter(x=>x!==p);assetSelection.delete(p);delete state.assetHistory[p];save();notify('URL removed from watchlist.')}});
+document.addEventListener('change',e=>{if(e.target.dataset.selectAsset!==undefined){const p=state.paths[Number(e.target.dataset.selectAsset)];if(!running&&p){if(e.target.checked)assetSelection.add(p);else assetSelection.delete(p)}syncAssetSelection();return}if(e.target.dataset.selectGroup){if(!running)groupPaths(e.target.dataset.selectGroup).forEach(p=>{if(e.target.checked)assetSelection.add(p);else assetSelection.delete(p)});syncAssetSelection();return}if(e.target.dataset.triage){state.triage[e.target.dataset.triage]=e.target.checked;save();const detail=e.target.closest('details');const badge=detail.querySelector('.issue-title').nextElementSibling;if(e.target.checked&&!badge)detail.querySelector('summary').insertAdjacentHTML('beforeend',pill('review','Acknowledged'));else if(!e.target.checked&&badge)badge.remove()}});
+migrateAssetHistory();
+save();
+render();
+</script><script>
+(function() {
+  const root = document.documentElement;
+  const splash = document.getElementById('entrySplash');
+  const layout = document.querySelector('.layout');
+  const skip = document.getElementById('entrySkip');
+  if (!root.classList.contains('entry-active')) return;
+  layout.inert = true;
+  let timer, logTimer;
+  function finish() {
+    clearTimeout(timer);
+    clearTimeout(logTimer);
+    const wasFocused = splash.contains(document.activeElement);
+    root.classList.remove('entry-active');
+    layout.inert = false;
+    document.removeEventListener('keydown', onKey);
+    if (wasFocused) {
+      const h = document.querySelector('#app h1');
+      if (h) { h.tabIndex = -1; h.focus({preventScroll:true}); }
+    }
+  }
+  function onKey(event) { if (event.key === 'Escape') finish(); }
+  skip.addEventListener('click',finish,{once:true});
+  document.addEventListener('keydown',onKey);
+  window.addEventListener('pagehide',finish,{once:true});
+  skip.focus({preventScroll:true});
+  logTimer = setTimeout(() => document.getElementById("entryLog").classList.add("ready"), 550);
+  timer = setTimeout(finish, 1500);
+})();
+</script></body></html>

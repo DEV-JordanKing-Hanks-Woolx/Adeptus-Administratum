@@ -1,0 +1,13 @@
+{
+  "name": "hanks-site-health",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/validate.mjs && npm test"
+  },
+  "dependencies": { "parse5": "8.1.1" }
+}

@@ -1,0 +1,16 @@
+import {readFile} from 'node:fs/promises';
+import {Script} from 'node:vm';
+import {strict as assert} from 'node:assert';
+import scan from '../api/scan.js';
+import discover from '../api/discover.js';
+const html=await readFile(new URL('../public/index.html',import.meta.url),'utf8');
+for(const [,script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new Script(script);
+for(const required of ['Welcome Archmagos','Cogitator Command','Registered Assets','Asset Diagnostics','Machine Spirit Integrity','Diagnostic Protocols','/api/scan','/api/discover'])assert(html.includes(required),`Missing ${required}`);
+assert(!html.includes('previewFetch'));
+assert(!html.includes('sampleResult('));
+assert(!html.includes('AudioContext'));
+assert.equal(typeof scan.fetch,'function');
+assert.equal(typeof discover.fetch,'function');
+const cfg=JSON.parse(await readFile(new URL('../vercel.json',import.meta.url),'utf8'));
+assert.equal(cfg.outputDirectory,'public');
+console.log('Dashboard scripts valid; both Node.js function entrypoints available; production UI contains no simulated scan data.');
