@@ -1,8 +1,18 @@
-# Hanks Site Health — Vercel edition
+# Adeptus Administratum — dual-storefront site health
 
-A read-only internal dashboard for the public Hanks Belts storefront. This is the production implementation of the latest Adeptus Administratum design, including Cogitator Command, the Machine Spirit Integrity gauge, grouped Registered Assets, Asset Diagnostics, category/selected URL scans, Archive Records, and the first-visit Welcome Archmagos animation. Sound effects are intentionally removed.
+A read-only internal dashboard for the public Hanks Belts and Woolx storefronts. This is the production implementation of the latest Adeptus Administratum design, including Cogitator Command, the Machine Spirit Integrity gauge, grouped Registered Assets, Asset Diagnostics, category/selected URL scans, Archive Records, and the first-visit Welcome Archmagos animation. Sound effects are intentionally removed.
 
 **This package is for Vercel, not the older Cloudflare Worker.** No demo scores or simulated storefront responses are included in the dashboard. The automated tests use controlled fixtures; the real storefront has not been verified from a deployed Vercel function yet.
+
+## Existing deployment: enable the storefront switcher
+
+**Before merging/deploying the multi-storefront update, run [`db/multi-storefront.sql`](db/multi-storefront.sql) in the Neon SQL Editor for your existing production database/branch.** This is an additive, transactional, repeatable migration. All existing schedules, including retained deleted definitions, are assigned to Hanks; existing run/task IDs, results and Slack delivery records are preserved. Do not create a second database or clear browser storage. No new environment variables are required.
+
+Reload the dashboard after deploying main. The sidebar **Monitored storefront** selector switches between Hanks Belts and Woolx and remembers your selection in that browser. Existing Hanks watchlist, reports, acknowledgments and history use their old storage key. Woolx starts with only its homepage; use Registered Assets → Discover sitemap to add relevant pages. Each storefront has distinct manual data, schedules (six per store, up to 30 distinct paths), scheduled results and CSV exports. Both use the same authorized scheduler, production worker and optional Slack channel; notification text identifies the store. The shared dispatch budget still applies, so queueing work for both stores can increase completion time. Hanks-specific legacy brand phrases are unchanged; Woolx brand naming remains a manual-review check.
+
+Verify after deployment by switching to each store, running its homepage scan, and checking the target/result URLs. Confirm your existing Hanks schedules appear unchanged and Woolx starts without schedules; optionally create and queue a paused Woolx schedule and check its Slack summary.
+
+For a new database, execute `db/scheduled-audits.sql`, then `db/multi-storefront.sql`, then the optional `db/slack-notifications.sql`.
 
 ## 1. Add to your Git repository
 
@@ -20,7 +30,7 @@ npm run build
 npm run dev
 ```
 
-Open **http://127.0.0.1:3000/**. The dev server uses the exact same API implementations as Vercel. It requests the storefront only when you start a scan or sitemap discovery. `npm run build` validates the dashboard and runs deterministic API fixture tests; it makes no requests to Hanks.
+Open **http://127.0.0.1:3000/**. The dev server uses the exact same API implementations as Vercel. It requests the storefront only when you start a scan or sitemap discovery. `npm run build` validates the dashboard and runs deterministic API fixture tests; it makes no requests to either live storefront.
 
 To stop the server, press Ctrl+C.
 
@@ -39,18 +49,18 @@ To stop the server, press Ctrl+C.
 
 ### Protect this internal dashboard
 
-Do **not** treat an unprotected Vercel URL as private. The scan API can be invoked by anyone who has access to an unprotected deployment, even though it is limited to the public Hanks storefront. Enable **Vercel project Settings → Deployment Protection → Vercel Authentication → All Deployments** before sharing any link, including the production URL. Apply the protection as a team default before deploying if available. Authorize only the staff who should use the dashboard.
+Do **not** treat an unprotected Vercel URL as private. The scan API can be invoked by anyone who has access to an unprotected deployment, even though it is limited to the two public storefronts. Enable **Vercel project Settings → Deployment Protection → Vercel Authentication → All Deployments** before sharing any link, including the production URL. Apply the protection as a team default before deploying if available. Authorize only the staff who should use the dashboard.
 
 The package sets no-index and basic security headers, but those do not provide authentication. It does not contain a custom sign-in system or a shared rate limiter.
 
 ## 4. Activate Scheduled Auspex Scans (optional)
 
-The dashboard now supports up to **six saved daily or weekly schedules** for a combined maximum of 30 distinct public Hanks URLs. All four source-audit areas run for each URL. The database persists schedules, queued work, result evidence and run history. Nothing starts automatically just because the branch is deployed.
+The dashboard now supports up to **six saved daily or weekly schedules** per storefront for a maximum of 30 distinct public URLs per storefront. All four source-audit areas run for each URL. The database persists schedules, queued work, result evidence and run history. Nothing starts automatically just because the branch is deployed.
 
 ### Database setup (Neon Postgres)
 
 1. Open your already-connected Vercel project. In the Vercel dashboard, use **Storage → Create Database** or the Marketplace Neon integration. Select or create a dedicated Neon Postgres project/database, connect it to this Vercel project, and choose **Production** for its environment variables. A dedicated database avoids altering any existing application tables. Alternatively, provision a Neon database directly.
-2. In the Neon console, open **SQL Editor** for that exact database/branch. Copy and execute the contents of `db/scheduled-audits.sql`. The migration is idempotent and creates the separate `hanks_audit` schema, tables, indexes and functions. It does not modify Shopify or existing unrelated database tables.
+2. In the Neon console, open **SQL Editor** for that exact database/branch. Copy and execute the contents of `db/scheduled-audits.sql`, then `db/multi-storefront.sql`. The migration is idempotent and creates the separate `hanks_audit` schema, tables, indexes and functions. It does not modify Shopify or existing unrelated database tables.
 3. In Vercel **Settings → Environment Variables**, ensure `DATABASE_URL` contains the Neon Postgres connection string. If connecting through the integration created it, reuse it. If only a different variable name was provided, add `DATABASE_URL` with the same value. Keep it server-side and Production-only.
 4. Generate a high-entropy shared scheduler access key locally (for example `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`). Add it as `DASHBOARD_ACCESS_KEY`, **Production only**. Never commit, paste into GitHub, or prefix with `NEXT_PUBLIC_`. Treat it as a password. The scheduler API requires the key, checked on the server. Enter it in the dashboard scheduling panel. It lasts for the browser tab session; the local manual dashboard and synced result history remain browser-local.
 5. Add `ENABLE_SCHEDULED_AUDITS=false` to Production. Deploy. The new private Vercel schedule (`audit-dispatch`) exists but its worker returns immediately and performs no database/storefront work while disabled, or if configuration is missing. Preview deployments cannot execute jobs. Keep Vercel Deployment Protection on the production dashboard; the access key protects shared scheduling endpoints, not the original manual scan/discovery endpoints. Use an appropriate commercial Vercel plan and review usage/billing for Vercel and Neon.
