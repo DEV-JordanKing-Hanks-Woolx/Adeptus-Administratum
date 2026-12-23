@@ -12,7 +12,7 @@ const success=async()=>new Response('ok',{status:200});
 async function queue(){const [s]=await q('SELECT id FROM hanks_audit.schedules LIMIT 1');const [r]=await q('SELECT hanks_audit.enqueue_now($1::uuid,clock_timestamp()) AS id',[s.id]);return r.id;}
 const outbox=async id=>(await q('SELECT * FROM hanks_audit.slack_notifications WHERE run_id=$1::uuid',[id]))[0];
 async function due(id){await q('UPDATE hanks_audit.slack_notifications SET next_attempt_at=now()-interval \'1 second\' WHERE run_id=$1::uuid',[id]);}
-before(async()=>{db=new PGlite();q=async (sql,p=[]) => (await db.query(sql,p)).rows;await db.exec(await readFile(new URL('../db/scheduled-audits.sql',import.meta.url),'utf8'));await putSchedule(q,schedule);});
+before(async()=>{db=new PGlite();q=async (sql,p=[]) => (await db.query(sql,p)).rows;await db.exec(await readFile(new URL('../db/scheduled-audits.sql',import.meta.url),'utf8'));await db.exec(await readFile(new URL('../db/multi-storefront.sql',import.meta.url),'utf8'));await putSchedule(q,schedule);});
 after(async()=>{await db?.close()});
 test('Slack configuration is opt-in and production-only, validates destination and rejects redirects in send',()=>{
   assert.equal(slack.webhook,WEBHOOK);assert.equal(slackConfig({VERCEL_ENV:'preview',SLACK_WEBHOOK_URL:WEBHOOK}),null);assert.equal(slackConfig({VERCEL_ENV:'production'}),null);

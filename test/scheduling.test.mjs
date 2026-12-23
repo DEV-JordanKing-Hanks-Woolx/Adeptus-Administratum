@@ -12,7 +12,7 @@ const req=(body,keyValue=key)=>new Request('https://example.test/api/schedules',
 const fixture={name:'Daily checks',cadence:'daily',weekday:1,localTime:'03:00',enabled:false,paths:['/','/collections/mens-belts']};
 const fakeScan=async path=>({checkedAt:new Date().toISOString(),status:200,checks:[{category:'SEO',state:'pass',title:'Real test fixture',evidence:path},{category:'ADA',state:'warn'}],links:['removed']});
 async function data(body){const res=await handle(req(body));const json=await res.json();assert.equal(res.status,200,JSON.stringify(json));return json;}
-before(async()=>{db=new PGlite();q=async (sql,params=[]) => (await db.query(sql,params)).rows;await db.exec(await readFile(new URL('../db/scheduled-audits.sql',import.meta.url),'utf8'));handle=makeScheduleEndpoint({env,query:q});});
+before(async()=>{db=new PGlite();q=async (sql,params=[]) => (await db.query(sql,params)).rows;await db.exec(await readFile(new URL('../db/scheduled-audits.sql',import.meta.url),'utf8'));await db.exec(await readFile(new URL('../db/multi-storefront.sql',import.meta.url),'utf8'));handle=makeScheduleEndpoint({env,query:q});});
 after(async()=>{await db?.close()});
 
 test('misconfigured or unauthorized scheduler fails closed; Preview cannot execute',async()=>{

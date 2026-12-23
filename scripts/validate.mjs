@@ -7,7 +7,7 @@ import schedules from '../api/schedules.js';
 import {POST as tick} from '../api/audit-tick.js';
 const html=await readFile(new URL('../public/index.html',import.meta.url),'utf8');
 for(const [,script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new Script(script);
-for(const required of ['Welcome Archmagos','Cogitator Command','Registered Assets','Asset Diagnostics','Machine Spirit Integrity','Diagnostic Protocols','/api/scan','/api/discover','/api/schedules','Scheduled Auspex Scans'])assert(html.includes(required),`Missing ${required}`);
+for(const required of ['Welcome Archmagos','Cogitator Command','Registered Assets','Asset Diagnostics','Machine Spirit Integrity','Diagnostic Protocols',"siteApi('scan')","siteApi('discover')","siteApi('schedules')",'storeSelector','Scheduled Auspex Scans'])assert(html.includes(required),`Missing ${required}`);
 assert(!html.includes('previewFetch'));
 assert(!html.includes('sampleResult('));
 assert(!html.includes('AudioContext'));
