@@ -80,7 +80,33 @@ The dashboard now supports up to **six saved daily or weekly schedules** for a c
 
 Official references: [Vercel Schedules](https://vercel.com/docs/schedules), [private function targets](https://vercel.com/docs/schedules/handle-runs), [Neon serverless driver](https://neon.com/docs/serverless/serverless-driver), [Neon on Vercel](https://vercel.com/marketplace/neon).
 
-## 5. Verify live scans after deployment
+## 5. Slack notifications (optional)
+
+Receive one completion summary per background audit, including scheduled and **Queue Now** runs, in a dedicated Slack channel such as `#adeptus-administratum`. Manual browser-only scans do not post. Notifications include the schedule name, trigger, completion time in Eastern time, successful/unavailable asset counts, actual overall and category source-check scores, flagged/failed/manual review counts and up to three priority findings. Unmeasured categories are labeled as such. Only public pathnames (no query strings or raw HTML) are included. No credentials are sent or logged.
+
+1. In your Slack workspace, create a dedicated private channel (recommended for internal audit results), e.g. `#adeptus-administratum`, or use an existing approved channel. Invite only authorized teammates.
+2. Open [Slack app management](https://api.slack.com/apps). Create an app named **Adeptus Administratum** in your workspace (or use an approved existing app). Workspace admin approval may be required.
+3. Under **Incoming Webhooks**, enable webhooks, click **Add New Webhook to Workspace**, select the dedicated channel and authorize. For private channels, you must already be a member. Slack provides a unique HTTPS webhook URL. See [Slack's official webhook setup guide](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/).
+4. In Neon SQL Editor, run `db/slack-notifications.sql` in the **same database and branch** as `db/scheduled-audits.sql`. This idempotent migration creates a small delivery outbox table and index; it does not change existing schedules, results, or replay previously completed runs.
+5. In Vercel **Settings → Environment Variables**, add `SLACK_WEBHOOK_URL` with that exact URL as a **Production-only sensitive variable**. Never share the URL or commit it. It grants permission to post messages to the authorized channel. Leave it unset to disable Slack notifications. The existing `ENABLE_SCHEDULED_AUDITS=true` setting still controls the worker. Merge/deploy the updated branch to production; preview deployments cannot notify.
+6. Queue a single-page test audit via **Scheduled Auspex Scans → Queue now**. When the run finishes, check the channel for the completion message. A fast scan normally notifies in the same dispatch; a busy worker may deliver on a subsequent 15-minute tick. Delivery retries do not rescan the storefront.
+
+To verify delivery in the Neon SQL Editor (read-only):
+
+```sql
+SELECT r.schedule_name, n.status, n.attempts, n.delivered_at, n.last_error
+FROM hanks_audit.slack_notifications n
+JOIN hanks_audit.runs r ON r.id = n.run_id
+ORDER BY n.created_at DESC
+LIMIT 20;
+```
+
+- `sent`: Slack returned successful delivery. `pending`: waiting for an eligible worker tick/retry. `failed`: a non-retryable rejection or the four-attempt limit; check the sanitized `last_error` and Vercel logs.
+- On HTTP 429, Slack's Retry-After delay is respected (bounded 1 minute to 24 hours); transient connection errors and 5xx responses retry on later ticks. Other non-200 responses are not retried. Successful deliveries are not intentionally repeated. A network/worker crash between Slack accepting a message and recording delivery may result in a duplicate; webhook delivery is not exactly-once.
+- The outbox insertion is atomic with audit completion. If the optional migration is absent or unavailable, the worker logs a sanitized warning and completes the audit without creating a notification. The Slack outbox is retained with the existing 30-run/90-day history. Removing the environment variable and redeploying pauses delivery; previously queued notifications may resume when re-enabled, but scans completed while disabled are not replayed. The secret is never returned to the dashboard or saved in Neon.
+- The initial notification mode is **every completed background audit**. Per-schedule notification preferences, regression-only alerts and weekly digests are not included in this release.
+
+## 6. Verify live scans after deployment
 
 - Open the protected deployment and ensure the asset list starts without scores on a fresh browser. The welcome animation runs once per browsing tab session and is skipped on refresh.
 - Start with just the homepage under Registered Assets. Watch the scan progress and look for a response with actual evidence, HTTP status, and checked timestamp.
@@ -100,6 +126,8 @@ api/schedules.js           Authenticated schedule CRUD, on-demand queue and resu
 api/audit-tick.js          Private Vercel scheduled dispatcher
 lib/scheduling.js          Database query, validation, queue execution and auth
 db/scheduled-audits.sql    Idempotent Neon schema and scheduling functions
+db/slack-notifications.sql Optional notification outbox migration
+lib/slack.js               Slack message summary, delivery and retry handling
 .env.example               Server-only configuration variable names
 lib/audit.js               Storefront request validation, bounded fetch, HTML parsing and checks
 lib/endpoints.js           API validation and response handling
@@ -107,6 +135,7 @@ scripts/dev-server.mjs      Local development server (localhost only)
 scripts/validate.mjs        Dashboard syntax and wiring validation
 test/endpoints.test.mjs     Automated fixture-based tests
 test/scheduling.test.mjs    Local PostgreSQL (PGlite) integration fixtures
+test/slack.test.mjs         Slack fixture and delivery/retry integration tests
 package.json               Node version, test/build scripts and dependency
 package-lock.json          Reproducible dependency versions
 vercel.json                Deployment configuration
@@ -122,7 +151,7 @@ vercel.json                Deployment configuration
 
 ## Test status
 
-Validated on Node.js 24: dashboard JavaScript, production function exports, 11 original automated API tests and 7 scheduling/database integration tests covering fixture HTML, collection classification, malformed JSON-LD, redirect safety, invalid target inputs, non-HTML responses, verification pages, stream limits, sitemap discovery, HTTP methods and timeouts. Live Hanks scans, an actual Neon connection and Vercel beta scheduler delivery remain to be verified after import.
+Validated on Node.js 24: dashboard JavaScript, production function exports, 11 original automated API tests, 7 scheduling/database integration tests and 8 Slack notification tests covering fixture HTML, collection classification, malformed JSON-LD, redirect safety, invalid target inputs, non-HTML responses, verification pages, stream limits, sitemap discovery, HTTP methods and timeouts. Live Slack delivery remains to be verified after the webhook and migration are configured in production; the automated Slack tests use mocked webhook responses. The existing production deployment and Neon writes were reported working before this update.
 
 ## Official Vercel references
 
